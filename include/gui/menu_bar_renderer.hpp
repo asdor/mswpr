@@ -12,6 +12,10 @@ namespace mswpr
     NEW_GAME,
     ABOUT,
     EXIT,
+    DIFFICULTY_BEGINNER,
+    DIFFICULTY_INTERMEDIATE,
+    DIFFICULTY_EXPERT,
+    DIFFICULTY_CUSTOM,
   };
 
   class menu_bar_renderer

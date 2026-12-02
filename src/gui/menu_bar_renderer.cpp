@@ -52,14 +52,22 @@ void mswpr::menu_bar_renderer::draw_menu_bar()
 
       if (ImGui::MenuItem("Beginner"))
       {
+        d_clicked_item = mswpr::menu_clicked_item::DIFFICULTY_BEGINNER;
       }
 
       if (ImGui::MenuItem("Intermediate"))
       {
+        d_clicked_item = mswpr::menu_clicked_item::DIFFICULTY_INTERMEDIATE;
       }
 
       if (ImGui::MenuItem("Expert"))
       {
+        d_clicked_item = mswpr::menu_clicked_item::DIFFICULTY_EXPERT;
+      }
+
+      if (ImGui::MenuItem("Custom..."))
+      {
+        d_clicked_item = mswpr::menu_clicked_item::DIFFICULTY_CUSTOM;
       }
 
       ImGui::Separator();

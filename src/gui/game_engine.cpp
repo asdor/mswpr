@@ -64,11 +64,11 @@ namespace mswpr
       d_is_running = false;
       return;
     case mswpr::menu_clicked_item::ABOUT:
-    {
-      const auto help_text = get_help_text();
-      d_renderer.show_modal_window("About mswpr", help_text);
+      d_renderer.show_modal_window("About mswpr", get_help_text());
       break;
-    }
+    case mswpr::menu_clicked_item::DIFFICULTY_CUSTOM:
+      d_renderer.show_modal_window("Custom field", "Not implemented yet.");
+      break;
     default:
       break;
     }
