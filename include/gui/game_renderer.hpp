@@ -24,6 +24,8 @@ namespace mswpr
     bool is_inside_face(int mouse_x, int mouse_y);
     bool is_inside_field(int mouse_x, int mouse_y);
 
+    void show_modal_window(const std::string& title, const std::string& text);
+
     mswpr::menu_clicked_item get_menu_clicked_item() const;
 
   private:

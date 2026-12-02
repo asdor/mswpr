@@ -73,8 +73,9 @@ void mswpr::menu_bar_renderer::draw_menu_bar()
 
     if (ImGui::BeginMenu("Help"))
     {
-      if (ImGui::MenuItem("Dummy item"))
+      if (ImGui::MenuItem("About mswpr"))
       {
+        d_clicked_item = mswpr::menu_clicked_item::ABOUT;
       }
       ImGui::EndMenu();
     }

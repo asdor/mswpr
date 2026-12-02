@@ -10,6 +10,7 @@
 #include "gui/sdl_helper.hpp"
 
 #include <SDL3/SDL.h>
+#include <SDL3/SDL_messagebox.h>
 #include <imgui.h>
 #include <imgui_impl_sdl3.h>
 #include <imgui_impl_sdlrenderer3.h>
@@ -133,4 +134,9 @@ void mswpr::game_renderer::render(const mswpr::minefield& field,
   d_menu_bar.draw(d_renderer);
 
   SDL_RenderPresent(d_renderer.get());
+}
+
+void mswpr::game_renderer::show_modal_window(const std::string& title, const std::string& text)
+{
+  SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_INFORMATION, title.c_str(), text.c_str(), d_window.get());
 }

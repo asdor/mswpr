@@ -10,6 +10,7 @@ namespace mswpr
   {
     NONE,
     NEW_GAME,
+    ABOUT,
     EXIT,
   };
 

@@ -1,10 +1,34 @@
 #include "gui/game_engine.hpp"
 #include "core/game_config.hpp"
 #include "core/states/state_machine.hpp"
+#include "gui/game_version.hpp"
 
 #include <SDL3/SDL.h>
 #include <imgui_impl_sdl3.h>
 #include <spdlog/spdlog.h>
+
+#include <format>
+
+namespace
+{
+  std::string get_help_text()
+  {
+    const auto text = std::format(R"(
+mswpr
+Based on Microsoft (R) Minesweeper
+Based on Brightsoft Minesweeper X
+Copyright (C) 2003-2017 Curtis Bright
+Original by Robert Donner and Curt Johnson
+
+This product is FREEWARE
+
+Version {}
+https://github.com/asdor/mswpr/
+      )",
+                                  mswpr::get_game_version());
+    return text;
+  }
+}
 
 namespace mswpr
 {
@@ -39,6 +63,12 @@ namespace mswpr
     case mswpr::menu_clicked_item::EXIT:
       d_is_running = false;
       return;
+    case mswpr::menu_clicked_item::ABOUT:
+    {
+      const auto help_text = get_help_text();
+      d_renderer.show_modal_window("About mswpr", help_text);
+      break;
+    }
     default:
       break;
     }
