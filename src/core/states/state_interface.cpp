@@ -36,11 +36,11 @@ namespace mswpr
       return;
 
     auto& field = d_st_machine.get_field();
-    if (field(x, y).is_flagged())
+    if (field[x, y].is_flagged())
     {
       ++d_st_machine.get_counter();
     }
-    else if (field(x, y).is_closed())
+    else if (field[x, y].is_closed())
     {
       --d_st_machine.get_counter();
     }

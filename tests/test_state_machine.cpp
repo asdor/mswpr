@@ -147,7 +147,7 @@ TEST_F(state_machine_transition_test, FromPlaying_OnLeftFieldClick_OnBomb)
   const size_t y = 0;
   change_state<mswpr::playing_state>();
   EXPECT_TRUE(timer.is_running());
-  ASSERT_TRUE(field(x, y).is_bomb());
+  ASSERT_TRUE((field[x, y].is_bomb()));
 
   st_machine.on_left_field_click(RELEASED, x, y);
   ASSERT_TRUE(st_machine.is_in_state<mswpr::ending_state>());

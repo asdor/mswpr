@@ -41,7 +41,7 @@ namespace mswpr
     return d_grid;
   }
 
-  const cell& minefield::operator()(size_t i_x, size_t i_y) const
+  const cell& minefield::operator[](size_t i_x, size_t i_y) const
   {
     return d_grid(i_x, i_y);
   }

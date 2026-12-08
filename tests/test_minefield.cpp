@@ -16,7 +16,7 @@ TEST(Minefield, MainConstructor)
   {
     for (size_t y = 0; y < height; ++y)
     {
-      const auto& cell = field(x, y);
+      const auto& cell = field[x, y];
       ASSERT_TRUE(cell.is_closed());
       ASSERT_EQ(field.get_value(x, y), 0);
     }
@@ -44,16 +44,16 @@ TEST(Minefield, ConstructorWithMines_BombWasPlaced)
   mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
   field.generate(mocked_generator);
 
-  ASSERT_FALSE(field(0, 0).is_bomb());
+  ASSERT_FALSE((field[0, 0].is_bomb()));
   ASSERT_EQ(field.get_value(0, 0), 1);
 
-  ASSERT_FALSE(field(0, 1).is_bomb());
+  ASSERT_FALSE((field[0, 1].is_bomb()));
   ASSERT_EQ(field.get_value(0, 1), 1);
 
-  ASSERT_FALSE(field(1, 0).is_bomb());
+  ASSERT_FALSE((field[1, 0].is_bomb()));
   ASSERT_EQ(field.get_value(1, 0), 1);
 
-  ASSERT_TRUE(field(1, 1).is_bomb());
+  ASSERT_TRUE((field[1, 1].is_bomb()));
   ASSERT_EQ(field.get_value(1, 1), -1);
 }
 
@@ -79,7 +79,7 @@ TEST(Minefield, IsClosed)
   const size_t bomb_cnt = 1;
   const mswpr::minefield field(width, height, bomb_cnt);
 
-  const auto cell = field(0, 0);
+  const auto cell = field[0, 0];
 
   ASSERT_TRUE(cell.is_closed());
   ASSERT_FALSE(cell.is_opened());
@@ -110,7 +110,7 @@ TEST(Minefield, IsFlagged)
   mswpr::minefield field(width, height, bomb_cnt);
 
   field.toggle_flag(0, 0);
-  const auto cell = field(0, 0);
+  const auto cell = field[0, 0];
 
   ASSERT_FALSE(cell.is_closed());
   ASSERT_FALSE(cell.is_opened());
@@ -128,7 +128,7 @@ TEST(Minefield, IsDetonated)
   field.generate(mocked_generator);
 
   field.detonate_bomb(0, 0);
-  const auto cell = field(0, 0);
+  const auto cell = field[0, 0];
 
   ASSERT_FALSE(cell.is_closed());
   ASSERT_FALSE(cell.is_opened());
@@ -143,7 +143,7 @@ namespace
     const int signed_width = static_cast<int>(width);
     const int signed_height = static_cast<int>(height);
 
-    if (field(x, y).is_bomb())
+    if (field[x, y].is_bomb())
       return -1;
 
     int count = 0;
@@ -151,7 +151,7 @@ namespace
     {
       const int i_x = static_cast<int>(x) + mswpr::NEIGHBOURS_X_IND[i];
       const int i_y = static_cast<int>(y) + mswpr::NEIGHBOURS_Y_IND[i];
-      if (i_x >= 0 && i_x < signed_width && i_y >= 0 && i_y < signed_height && field(i_x, i_y).is_bomb())
+      if (i_x >= 0 && i_x < signed_width && i_y >= 0 && i_y < signed_height && field[i_x, i_y].is_bomb())
         ++count;
     }
 
@@ -188,7 +188,7 @@ TEST(Minefield, Reset)
   const size_t x = 0;
   const size_t y = 0;
 
-  const auto& cell = field(x, y);
+  const auto& cell = field[x, y];
   field.toggle_flag(x, y);
   EXPECT_TRUE(cell.is_flagged());
 
@@ -225,11 +225,11 @@ TEST(Minefield, FlagBombs)
   mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
   field.generate(mocked_generator);
 
-  EXPECT_FALSE(field(0, 0).is_flagged());
-  EXPECT_FALSE(field(3, 1).is_flagged());
+  EXPECT_FALSE((field[0, 0].is_flagged()));
+  EXPECT_FALSE((field[3, 1].is_flagged()));
   field.flag_bombs();
-  EXPECT_TRUE(field(0, 0).is_flagged());
-  EXPECT_TRUE(field(3, 1).is_flagged());
+  EXPECT_TRUE((field[0, 0].is_flagged()));
+  EXPECT_TRUE((field[3, 1].is_flagged()));
 }
 
 TEST(Minefield, FlagBombs_DoNotTouchAlreadyFlagged)
@@ -242,11 +242,11 @@ TEST(Minefield, FlagBombs_DoNotTouchAlreadyFlagged)
   field.generate(mocked_generator);
 
   field.toggle_flag(0, 0);
-  EXPECT_TRUE(field(0, 0).is_flagged());
-  EXPECT_FALSE(field(3, 1).is_flagged());
+  EXPECT_TRUE((field[0, 0].is_flagged()));
+  EXPECT_FALSE((field[3, 1].is_flagged()));
   field.flag_bombs();
-  EXPECT_TRUE(field(0, 0).is_flagged());
-  EXPECT_TRUE(field(3, 1).is_flagged());
+  EXPECT_TRUE((field[0, 0].is_flagged()));
+  EXPECT_TRUE((field[3, 1].is_flagged()));
 }
 
 TEST(Minefield, RevealBombs)
@@ -258,11 +258,11 @@ TEST(Minefield, RevealBombs)
   mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
   field.generate(mocked_generator);
 
-  EXPECT_FALSE(field(0, 0).is_not_flagged_bomb());
-  EXPECT_FALSE(field(3, 1).is_not_flagged_bomb());
+  EXPECT_FALSE((field[0, 0].is_not_flagged_bomb()));
+  EXPECT_FALSE((field[3, 1].is_not_flagged_bomb()));
   field.reveal_bombs();
-  EXPECT_TRUE(field(0, 0).is_not_flagged_bomb());
-  EXPECT_TRUE(field(3, 1).is_not_flagged_bomb());
+  EXPECT_TRUE((field[0, 0].is_not_flagged_bomb()));
+  EXPECT_TRUE((field[3, 1].is_not_flagged_bomb()));
 }
 
 TEST(Minefield, RevealBombs_SomeBombsAreFlagged)
@@ -275,13 +275,13 @@ TEST(Minefield, RevealBombs_SomeBombsAreFlagged)
   field.generate(mocked_generator);
 
   field.toggle_flag(4, 2);
-  EXPECT_FALSE(field(0, 0).is_not_flagged_bomb());
-  EXPECT_FALSE(field(3, 1).is_not_flagged_bomb());
-  EXPECT_TRUE(field(4, 2).is_flagged());
+  EXPECT_FALSE((field[0, 0].is_not_flagged_bomb()));
+  EXPECT_FALSE((field[3, 1].is_not_flagged_bomb()));
+  EXPECT_TRUE((field[4, 2].is_flagged()));
   field.reveal_bombs();
-  EXPECT_TRUE(field(0, 0).is_not_flagged_bomb());
-  EXPECT_TRUE(field(3, 1).is_not_flagged_bomb());
-  EXPECT_TRUE(field(4, 2).is_flagged());
+  EXPECT_TRUE((field[0, 0].is_not_flagged_bomb()));
+  EXPECT_TRUE((field[3, 1].is_not_flagged_bomb()));
+  EXPECT_TRUE((field[4, 2].is_flagged()));
 }
 
 TEST(Minefield, RevealBombs_DoNotTouchDetonatedBomb)
@@ -294,9 +294,9 @@ TEST(Minefield, RevealBombs_DoNotTouchDetonatedBomb)
   field.generate(mocked_generator);
 
   field.detonate_bomb(0, 0);
-  EXPECT_TRUE(field(0, 0).is_detonated());
-  EXPECT_FALSE(field(3, 1).is_not_flagged_bomb());
+  EXPECT_TRUE((field[0, 0].is_detonated()));
+  EXPECT_FALSE((field[3, 1].is_not_flagged_bomb()));
   field.reveal_bombs();
-  EXPECT_TRUE(field(0, 0).is_detonated());
-  EXPECT_TRUE(field(3, 1).is_not_flagged_bomb());
+  EXPECT_TRUE((field[0, 0].is_detonated()));
+  EXPECT_TRUE((field[3, 1].is_not_flagged_bomb()));
 }

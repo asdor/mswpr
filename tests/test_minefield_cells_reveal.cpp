@@ -20,7 +20,7 @@ TEST(MinefieldRevealCells, RevealCells)
   {
     for (size_t x = 0; x < field.get_width(); ++x)
     {
-      const auto& cell = field(x, y);
+      const auto& cell = field[x, y];
       if (cell.is_bomb())
       {
         EXPECT_TRUE(cell.is_closed()) << "at (" << x << ", " << y << ")\n";
@@ -48,7 +48,7 @@ TEST(MinefieldRevealCells, AngleComponent)
   {
     for (size_t x = 0; x < field.get_width(); ++x)
     {
-      const auto& cell = field(x, y);
+      const auto& cell = field[x, y];
       if (cell.is_bomb())
       {
         EXPECT_TRUE(cell.is_closed()) << "at (" << x << ", " << y << ")\n";
@@ -61,9 +61,9 @@ TEST(MinefieldRevealCells, AngleComponent)
   }
 
   // process last line manually
-  EXPECT_TRUE(field(0, 4).is_closed());
-  EXPECT_TRUE(field(1, 4).is_closed());
-  EXPECT_TRUE(field(2, 4).is_closed());
+  EXPECT_TRUE((field[0, 4].is_closed()));
+  EXPECT_TRUE((field[1, 4].is_closed()));
+  EXPECT_TRUE((field[2, 4].is_closed()));
 }
 
 TEST(MinefieldRevealCells, MineInTheMiddleComponent)
@@ -81,7 +81,7 @@ TEST(MinefieldRevealCells, MineInTheMiddleComponent)
   {
     for (size_t x = 0; x < field.get_width(); ++x)
     {
-      const auto& cell = field(x, y);
+      const auto& cell = field[x, y];
       if (cell.is_bomb())
       {
         EXPECT_TRUE(cell.is_closed()) << "at (" << x << ", " << y << ")\n";
@@ -109,7 +109,7 @@ TEST(MinefieldRevealCells, OneComponentByDiagonal)
   {
     for (size_t x = 0; x < field.get_width(); ++x)
     {
-      const auto& cell = field(x, y);
+      const auto& cell = field[x, y];
       if (cell.is_bomb())
       {
         EXPECT_TRUE(cell.is_closed()) << "at (" << x << ", " << y << ")\n";

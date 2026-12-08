@@ -28,7 +28,7 @@ namespace mswpr
     void reset();
 
     const cell_grid& get_grid() const;
-    const cell& operator()(size_t i_x, size_t i_y) const;
+    const cell& operator[](size_t i_x, size_t i_y) const;
 
     size_t get_width() const;
     size_t get_height() const;
