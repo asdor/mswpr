@@ -105,6 +105,22 @@ mswpr::game_renderer::game_renderer(std::string_view title,
   }
 }
 
+void mswpr::game_renderer::resize_window(size_t field_width, size_t field_height)
+{
+  d_window_width = static_cast<size_t>(2) * mswpr::layout::BORDER_WIDTH + mswpr::layout::CELL_WIDTH * field_width;
+  d_window_height = mswpr::layout::BOARD_OFFSET_Y + mswpr::layout::BORDER_WIDTH +
+                    mswpr::layout::CELL_HEIGHT * field_height + mswpr::layout::MENU_BAR_HEIGHT;
+  SDL_SetWindowSize(d_window.get(), static_cast<int>(d_window_width), static_cast<int>(d_window_height));
+
+  const int face_x = static_cast<int>(field_width) * mswpr::layout::CELL_WIDTH / 2 - mswpr::layout::FACE_WIDTH / 2 +
+                     mswpr::layout::BORDER_WIDTH;
+  d_face_rect = { face_x, mswpr::layout::HUD_OFFSET_Y, mswpr::layout::FACE_WIDTH, mswpr::layout::FACE_HEIGHT };
+  d_field_rect = { mswpr::layout::BORDER_WIDTH,
+                   mswpr::layout::BOARD_OFFSET_Y,
+                   static_cast<int>(mswpr::layout::CELL_WIDTH * field_width),
+                   static_cast<int>(mswpr::layout::CELL_HEIGHT * field_height) };
+}
+
 bool mswpr::game_renderer::is_inside_face(int mouse_x, int mouse_y)
 {
   return is_inside(d_face_rect, mouse_x, mouse_y);

@@ -16,6 +16,8 @@ namespace mswpr
   public:
     game_renderer(std::string_view title, size_t field_width, size_t field_height, size_t xpos, size_t ypos);
 
+    void resize_window(size_t field_width, size_t field_height);
+
     void render(const mswpr::minefield& field,
                 mswpr::face_type face,
                 const mswpr::mines_counter& counter,
