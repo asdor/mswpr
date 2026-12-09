@@ -1,3 +1,4 @@
+#include "core/game_difficulty.hpp"
 #include "core/game_timer.hpp"
 #include "core/minefield.hpp"
 #include "core/mines_counter.hpp"
@@ -31,7 +32,9 @@ class state_machine_transition_test : public ::testing::Test
 protected:
   state_machine_transition_test() :
     mocked_mines_generator({ { 0, 0 } }),
-    field(FIELD_WIDTH, FIELD_HEIGHT, mocked_mines_generator.get_mines_cnt()),
+    field(mswpr::game_difficulty{ .field_width = FIELD_WIDTH,
+                                  .field_height = FIELD_HEIGHT,
+                                  .mines_count = mocked_mines_generator.get_mines_cnt() }),
     face(mswpr::face_type::SMILE_NOT_PRESSED),
     counter(field.get_bomb_cnt()),
     st_machine(field, face, counter, timer, init_test_logger())

@@ -1,6 +1,7 @@
 
 #include "core/adjacent_cells_iterator.hpp"
 #include "core/cell.hpp"
+#include "core/game_difficulty.hpp"
 #include "core/minefield.hpp"
 
 #include <vector>
@@ -81,10 +82,12 @@ namespace
 
 TEST_P(fetch_adjacent_cells_test, AdjacentCells)
 {
-  static constexpr size_t MINES_CNT = 0;
-
   const auto& params = GetParam();
-  const mswpr::minefield field(params.width, params.height, MINES_CNT);
+  const mswpr::minefield field(mswpr::game_difficulty{
+    .field_width = params.width,
+    .field_height = params.height,
+    .mines_count = 0,
+  });
 
   const auto adjacent_coords = mswpr::fetch_adjacent_cells(params.coord, params.width, params.height);
   EXPECT_EQ(adjacent_coords, params.expected_coords);

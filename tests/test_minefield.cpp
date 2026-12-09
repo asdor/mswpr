@@ -1,4 +1,5 @@
 #include "core/adjacent_cells_iterator.hpp"
+#include "core/game_difficulty.hpp"
 #include "core/minefield.hpp"
 #include "core/mines_generator.hpp"
 #include "test_utils/mocked_mines_generator.hpp"
@@ -7,14 +8,12 @@
 
 TEST(Minefield, MainConstructor)
 {
-  const size_t width = 3;
-  const size_t height = 3;
-  const size_t bomb_cnt = 1;
-  const mswpr::minefield field(width, height, bomb_cnt);
+  const mswpr::game_difficulty difficulty{ .field_width = 3, .field_height = 3, .mines_count = 1 };
+  const mswpr::minefield field(difficulty);
 
-  for (size_t x = 0; x < width; ++x)
+  for (size_t x = 0; x < field.get_width(); ++x)
   {
-    for (size_t y = 0; y < height; ++y)
+    for (size_t y = 0; y < field.get_height(); ++y)
     {
       const auto& cell = field[x, y];
       ASSERT_TRUE(cell.is_closed());
@@ -28,7 +27,8 @@ TEST(Minefield, Getters)
   const size_t width = 3;
   const size_t height = 5;
   const size_t bomb_cnt = 4;
-  const mswpr::minefield field(width, height, bomb_cnt);
+  const mswpr::game_difficulty difficulty{ .field_width = width, .field_height = height, .mines_count = bomb_cnt };
+  const mswpr::minefield field(difficulty);
 
   EXPECT_EQ(field.get_width(), width);
   EXPECT_EQ(field.get_height(), height);
@@ -37,11 +37,12 @@ TEST(Minefield, Getters)
 
 TEST(Minefield, ConstructorWithMines_BombWasPlaced)
 {
-  const size_t width = 2;
-  const size_t height = 2;
   const mswpr::unit_tests::mocked_generator mocked_generator({ { 1, 1 } });
 
-  mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
+  const mswpr::game_difficulty difficulty{ .field_width = 2,
+                                           .field_height = 2,
+                                           .mines_count = mocked_generator.get_mines_cnt() };
+  mswpr::minefield field(difficulty);
   field.generate(mocked_generator);
 
   ASSERT_FALSE((field[0, 0].is_bomb()));
@@ -59,11 +60,12 @@ TEST(Minefield, ConstructorWithMines_BombWasPlaced)
 
 TEST(Minefield, ConstructorWithMines_AllFieldsAreClosed)
 {
-  const size_t width = 8;
-  const size_t height = 8;
   const mswpr::unit_tests::mocked_generator mocked_generator({ { 6, 0 }, { 0, 4 }, { 2, 6 } });
 
-  mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
+  const mswpr::game_difficulty difficulty{ .field_width = 8,
+                                           .field_height = 8,
+                                           .mines_count = mocked_generator.get_mines_cnt() };
+  mswpr::minefield field(difficulty);
   field.generate(mocked_generator);
 
   for (const auto& cell : field.get_grid())
@@ -74,10 +76,8 @@ TEST(Minefield, ConstructorWithMines_AllFieldsAreClosed)
 
 TEST(Minefield, IsClosed)
 {
-  const size_t width = 1;
-  const size_t height = 1;
-  const size_t bomb_cnt = 1;
-  const mswpr::minefield field(width, height, bomb_cnt);
+  const mswpr::game_difficulty difficulty{ .field_width = 1, .field_height = 1, .mines_count = 1 };
+  const mswpr::minefield field(difficulty);
 
   const auto cell = field[0, 0];
 
@@ -104,10 +104,8 @@ TEST(Minefield, IsClosed)
 
 TEST(Minefield, IsFlagged)
 {
-  const size_t width = 1;
-  const size_t height = 1;
-  const size_t bomb_cnt = 1;
-  mswpr::minefield field(width, height, bomb_cnt);
+  const mswpr::game_difficulty difficulty{ .field_width = 1, .field_height = 1, .mines_count = 1 };
+  mswpr::minefield field(difficulty);
 
   field.toggle_flag(0, 0);
   const auto cell = field[0, 0];
@@ -120,11 +118,12 @@ TEST(Minefield, IsFlagged)
 
 TEST(Minefield, IsDetonated)
 {
-  const size_t width = 1;
-  const size_t height = 1;
   const mswpr::unit_tests::mocked_generator mocked_generator({ { 0, 0 } });
+  const mswpr::game_difficulty difficulty{ .field_width = 1,
+                                           .field_height = 1,
+                                           .mines_count = mocked_generator.get_mines_cnt() };
+  mswpr::minefield field(difficulty);
 
-  mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
   field.generate(mocked_generator);
 
   field.detonate_bomb(0, 0);
@@ -161,14 +160,17 @@ namespace
 
 TEST(Minefield, MinesCountAroundCell)
 {
-  const size_t width = 8;
-  const size_t height = 8;
   const mswpr::unit_tests::mocked_generator mocked_generator(
     { { 3, 0 }, { 4, 0 }, { 5, 0 }, { 6, 0 }, { 4, 2 }, { 5, 3 }, { 4, 4 }, { 5, 4 }, { 6, 5 }, { 1, 7 } });
+  const mswpr::game_difficulty difficulty{ .field_width = 8,
+                                           .field_height = 8,
+                                           .mines_count = mocked_generator.get_mines_cnt() };
+  mswpr::minefield field(difficulty);
 
-  mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
   field.generate(mocked_generator);
 
+  const auto width = field.get_width();
+  const auto height = field.get_height();
   for (size_t x = 0; x < width; ++x)
   {
     for (size_t y = 0; y < height; ++y)
@@ -180,10 +182,8 @@ TEST(Minefield, MinesCountAroundCell)
 
 TEST(Minefield, Reset)
 {
-  const size_t width = 5;
-  const size_t height = 5;
-  const size_t bomb_cnt = 1;
-  mswpr::minefield field(width, height, bomb_cnt);
+  const mswpr::game_difficulty difficulty{ .field_width = 5, .field_height = 5, .mines_count = 1 };
+  mswpr::minefield field(difficulty);
 
   const size_t x = 0;
   const size_t y = 0;
@@ -198,11 +198,11 @@ TEST(Minefield, Reset)
 
 TEST(Minefield, IsDeminied)
 {
-  const size_t width = 5;
-  const size_t height = 5;
   const mswpr::unit_tests::mocked_generator mocked_generator({ { 0, 0 } });
-
-  mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
+  const mswpr::game_difficulty difficulty{ .field_width = 5,
+                                           .field_height = 5,
+                                           .mines_count = mocked_generator.get_mines_cnt() };
+  mswpr::minefield field(difficulty);
   field.generate(mocked_generator);
 
   const size_t x = 2;
@@ -218,11 +218,12 @@ TEST(Minefield, IsDeminied)
 
 TEST(Minefield, FlagBombs)
 {
-  const size_t width = 5;
-  const size_t height = 5;
   const mswpr::unit_tests::mocked_generator mocked_generator({ { 0, 0 }, { 3, 1 } });
 
-  mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
+  const mswpr::game_difficulty difficulty{ .field_width = 5,
+                                           .field_height = 5,
+                                           .mines_count = mocked_generator.get_mines_cnt() };
+  mswpr::minefield field(difficulty);
   field.generate(mocked_generator);
 
   EXPECT_FALSE((field[0, 0].is_flagged()));
@@ -234,11 +235,12 @@ TEST(Minefield, FlagBombs)
 
 TEST(Minefield, FlagBombs_DoNotTouchAlreadyFlagged)
 {
-  const size_t width = 5;
-  const size_t height = 5;
   const mswpr::unit_tests::mocked_generator mocked_generator({ { 0, 0 }, { 3, 1 } });
 
-  mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
+  const mswpr::game_difficulty difficulty{ .field_width = 5,
+                                           .field_height = 5,
+                                           .mines_count = mocked_generator.get_mines_cnt() };
+  mswpr::minefield field(difficulty);
   field.generate(mocked_generator);
 
   field.toggle_flag(0, 0);
@@ -251,11 +253,12 @@ TEST(Minefield, FlagBombs_DoNotTouchAlreadyFlagged)
 
 TEST(Minefield, RevealBombs)
 {
-  const size_t width = 5;
-  const size_t height = 5;
   const mswpr::unit_tests::mocked_generator mocked_generator({ { 0, 0 }, { 3, 1 } });
 
-  mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
+  const mswpr::game_difficulty difficulty{ .field_width = 5,
+                                           .field_height = 5,
+                                           .mines_count = mocked_generator.get_mines_cnt() };
+  mswpr::minefield field(difficulty);
   field.generate(mocked_generator);
 
   EXPECT_FALSE((field[0, 0].is_not_flagged_bomb()));
@@ -267,11 +270,12 @@ TEST(Minefield, RevealBombs)
 
 TEST(Minefield, RevealBombs_SomeBombsAreFlagged)
 {
-  const size_t width = 5;
-  const size_t height = 5;
   const mswpr::unit_tests::mocked_generator mocked_generator({ { 0, 0 }, { 3, 1 }, { 4, 2 } });
 
-  mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
+  const mswpr::game_difficulty difficulty{ .field_width = 5,
+                                           .field_height = 5,
+                                           .mines_count = mocked_generator.get_mines_cnt() };
+  mswpr::minefield field(difficulty);
   field.generate(mocked_generator);
 
   field.toggle_flag(4, 2);
@@ -286,11 +290,12 @@ TEST(Minefield, RevealBombs_SomeBombsAreFlagged)
 
 TEST(Minefield, RevealBombs_DoNotTouchDetonatedBomb)
 {
-  const size_t width = 5;
-  const size_t height = 5;
   const mswpr::unit_tests::mocked_generator mocked_generator({ { 0, 0 }, { 3, 1 } });
 
-  mswpr::minefield field(width, height, mocked_generator.get_mines_cnt());
+  const mswpr::game_difficulty difficulty{ .field_width = 5,
+                                           .field_height = 5,
+                                           .mines_count = mocked_generator.get_mines_cnt() };
+  mswpr::minefield field(difficulty);
   field.generate(mocked_generator);
 
   field.detonate_bomb(0, 0);

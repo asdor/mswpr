@@ -2,6 +2,7 @@
 
 #include "core/adjacent_cells_iterator.hpp"
 #include "core/debug_utils.hpp"
+#include "core/game_difficulty.hpp"
 #include "core/minefield.hpp"
 #include "core/types.hpp"
 
@@ -12,10 +13,10 @@
 
 namespace mswpr
 {
-  minefield::minefield(size_t width, size_t height, size_t bombs_cnt) :
-    d_width(width),
-    d_height(height),
-    d_bombs_cnt(bombs_cnt),
+  minefield::minefield(const mswpr::game_difficulty& difficulty) :
+    d_width(difficulty.field_width),
+    d_height(difficulty.field_height),
+    d_bombs_cnt(difficulty.mines_count),
     d_unopened_cnt(d_width * d_height),
     d_grid(d_width, d_height)
   {

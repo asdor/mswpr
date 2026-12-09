@@ -3,6 +3,7 @@
 
 #include "core/cell.hpp"
 #include "core/cell_grid.hpp"
+#include "core/fwd.hpp"
 
 #include <vector>
 
@@ -17,7 +18,7 @@ namespace mswpr
   class minefield
   {
   public:
-    minefield(size_t width, size_t height, size_t bombs_cnt);
+    minefield(const mswpr::game_difficulty& difficulty);
 
     template<MinesGenerator Generator>
     void generate(const Generator& i_generator)

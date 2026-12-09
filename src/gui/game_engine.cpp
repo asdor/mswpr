@@ -1,5 +1,6 @@
 #include "gui/game_engine.hpp"
 #include "core/game_config.hpp"
+#include "core/game_difficulty.hpp"
 #include "core/states/state_machine.hpp"
 #include "gui/game_version.hpp"
 
@@ -29,18 +30,32 @@ https://github.com/asdor/mswpr/
     return text;
   }
 
-  constexpr size_t FIELD_WIDTH_LOCAL = 8;
-  constexpr size_t FIELD_HEIGHT_LOCAL = 8;
-  constexpr size_t MINES_CNT_LOCAL = 10;
+  constexpr mswpr::game_difficulty beginner_difficulty_preset{
+    .field_width = 8,
+    .field_height = 8,
+    .mines_count = 10,
+  };
+
+  constexpr mswpr::game_difficulty intermediate_difficulty_preset{
+    .field_width = 16,
+    .field_height = 16,
+    .mines_count = 40,
+  };
+
+  constexpr mswpr::game_difficulty expert_difficulty_preset{
+    .field_width = 30,
+    .field_height = 16,
+    .mines_count = 99,
+  };
 }
 
 namespace mswpr
 {
   game_engine::game_engine(std::string_view title, size_t xpos, size_t ypos) :
-    d_renderer(title, FIELD_WIDTH_LOCAL, FIELD_HEIGHT_LOCAL, xpos, ypos),
-    d_minefield(FIELD_WIDTH_LOCAL, FIELD_HEIGHT_LOCAL, MINES_CNT_LOCAL),
+    d_renderer(title, beginner_difficulty_preset.field_width, beginner_difficulty_preset.field_height, xpos, ypos),
+    d_minefield(beginner_difficulty_preset),
     d_face_type(face_type::SMILE_NOT_PRESSED),
-    d_counter(MINES_CNT_LOCAL),
+    d_counter(beginner_difficulty_preset.mines_count),
     d_state(d_minefield, d_face_type, d_counter, d_timer, spdlog::get("game")),
     d_frame_start_ticks(0),
     d_is_running(true)
