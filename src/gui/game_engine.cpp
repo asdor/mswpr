@@ -47,6 +47,21 @@ https://github.com/asdor/mswpr/
     .field_height = 16,
     .mines_count = 99,
   };
+
+  constexpr mswpr::game_difficulty get_difficulty(mswpr::menu_clicked_item menu_clicked_item) noexcept
+  {
+    switch (menu_clicked_item)
+    {
+    case mswpr::menu_clicked_item::DIFFICULTY_BEGINNER:
+      return beginner_difficulty_preset;
+    case mswpr::menu_clicked_item::DIFFICULTY_INTERMEDIATE:
+      return intermediate_difficulty_preset;
+    case mswpr::menu_clicked_item::DIFFICULTY_EXPERT:
+      return expert_difficulty_preset;
+    default:
+      std::unreachable();
+    }
+  }
 }
 
 namespace mswpr
@@ -67,6 +82,14 @@ namespace mswpr
     return d_is_running;
   }
 
+  void game_engine::change_difficulty(mswpr::menu_clicked_item menu_clicked_item)
+  {
+    const mswpr::game_difficulty difficulty = get_difficulty(menu_clicked_item);
+    d_minefield = mswpr::minefield(difficulty);
+    d_renderer.resize_window(d_minefield.get_width(), d_minefield.get_height());
+    d_state.new_game();
+  }
+
   void game_engine::handle_input()
   {
     d_frame_start_ticks = SDL_GetTicks();
@@ -84,6 +107,11 @@ namespace mswpr
       return;
     case mswpr::menu_clicked_item::ABOUT:
       d_renderer.show_modal_window("About mswpr", get_help_text());
+      break;
+    case mswpr::menu_clicked_item::DIFFICULTY_BEGINNER:
+    case mswpr::menu_clicked_item::DIFFICULTY_INTERMEDIATE:
+    case mswpr::menu_clicked_item::DIFFICULTY_EXPERT:
+      change_difficulty(d_renderer.get_menu_clicked_item());
       break;
     case mswpr::menu_clicked_item::DIFFICULTY_CUSTOM:
       d_renderer.show_modal_window("Custom field", "Not implemented yet.");

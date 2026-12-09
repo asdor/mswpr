@@ -30,6 +30,7 @@ namespace mswpr
 
   private:
     void process_click(bool is_released, int key);
+    void change_difficulty(mswpr::menu_clicked_item menu_clicked_item);
 
     mswpr::logging_system d_loggers;
     mswpr::game_renderer d_renderer;
