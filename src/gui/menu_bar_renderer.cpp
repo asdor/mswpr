@@ -55,7 +55,7 @@ void mswpr::menu_bar_renderer::draw_menu_bar()
   {
     if (ImGui::BeginMenu("Game"))
     {
-      if (ImGui::MenuItem("New"))
+      if (ImGui::MenuItem("New", "F2"))
       {
         d_clicked_item = mswpr::menu_clicked_item::NEW_GAME;
       }

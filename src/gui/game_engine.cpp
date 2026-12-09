@@ -134,6 +134,9 @@ namespace mswpr
       case SDL_EVENT_KEY_DOWN:
         switch (event.key.key)
         {
+        case SDLK_F2:
+          d_state.new_game();
+          return;
         case SDLK_ESCAPE:
           d_is_running = false;
           return;
