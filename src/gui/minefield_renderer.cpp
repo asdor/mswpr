@@ -13,9 +13,9 @@ mswpr::minefield_renderer::minefield_renderer(mswpr::texture_manager& texture_ma
 
 void mswpr::minefield_renderer::draw(const minefield& field)
 {
-  for (size_t y = 0; y < cfg::FIELD_HEIGHT; ++y)
+  for (size_t y = 0; y < field.get_height(); ++y)
   {
-    for (size_t x = 0; x < cfg::FIELD_WIDTH; ++x)
+    for (size_t x = 0; x < field.get_width(); ++x)
     {
       const auto cell_x = static_cast<int>(x * mswpr::layout::CELL_WIDTH) + mswpr::layout::BORDER_WIDTH;
       const auto cell_y = static_cast<int>(y * mswpr::layout::CELL_HEIGHT) + mswpr::layout::BOARD_OFFSET_Y;

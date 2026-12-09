@@ -6,16 +6,15 @@
 
 #include <SDL3/SDL_rect.h>
 
-mswpr::game_timer_renderer::game_timer_renderer(mswpr::texture_manager& texture_manager) :
-  d_texture_manager(texture_manager)
+mswpr::game_timer_renderer::game_timer_renderer(mswpr::texture_manager& texture_manager, size_t window_width) :
+  d_texture_manager(texture_manager),
+  d_window_width(window_width)
 {
 }
 
 void mswpr::game_timer_renderer::draw(const game_timer& timer)
 {
-  const size_t window_width =
-    static_cast<size_t>(2) * mswpr::layout::BORDER_WIDTH + mswpr::layout::CELL_WIDTH * cfg::FIELD_WIDTH;
-  const size_t x_timer = window_width - mswpr::layout::COUNTER_OFFSET_X - mswpr::layout::COUNTER_WIDTH - 2;
+  const size_t x_timer = d_window_width - mswpr::layout::COUNTER_OFFSET_X - mswpr::layout::COUNTER_WIDTH - 2;
   const SDL_Rect empty_display_rect = { .x = static_cast<int>(x_timer),
                                         .y = mswpr::layout::HUD_OFFSET_Y,
                                         .w = mswpr::layout::COUNTER_WIDTH,

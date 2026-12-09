@@ -9,11 +9,12 @@ namespace mswpr
   class game_timer_renderer
   {
   public:
-    game_timer_renderer(mswpr::texture_manager& texture_manager);
+    game_timer_renderer(mswpr::texture_manager& texture_manager, size_t window_width);
     void draw(const game_timer& timer);
 
   private:
     mswpr::texture_manager& d_texture_manager;
+    size_t d_window_width;
   };
 }  // namespace mswpr
 

@@ -1,5 +1,6 @@
 #include "gui/game_renderer.hpp"
 #include "core/game_config.hpp"
+#include "core/minefield.hpp"
 #include "gui/border_renderer.hpp"
 #include "gui/game_timer_renderer.hpp"
 #include "gui/game_version.hpp"
@@ -25,12 +26,12 @@ namespace
     return x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h;
   }
 
-  mswpr::sdl_window_t init_window(std::string_view title, size_t xpos, size_t ypos)
+  mswpr::sdl_window_t init_window(std::string_view title,
+                                  size_t window_width,
+                                  size_t window_height,
+                                  size_t xpos,
+                                  size_t ypos)
   {
-    const size_t window_width =
-      static_cast<size_t>(2) * mswpr::layout::BORDER_WIDTH + mswpr::layout::CELL_WIDTH * cfg::FIELD_WIDTH;
-    const size_t window_height = mswpr::layout::BOARD_OFFSET_Y + mswpr::layout::BORDER_WIDTH +
-                                 mswpr::layout::CELL_HEIGHT * cfg::FIELD_HEIGHT + mswpr::layout::MENU_BAR_HEIGHT;
     spdlog::get("engine")->debug("Window size: {} x {}.", window_width, window_height);
 
     const SDL_PropertiesID props = SDL_CreateProperties();
@@ -48,11 +49,20 @@ namespace
   }
 }  // namespace
 
-mswpr::game_renderer::game_renderer(std::string_view title, size_t xpos, size_t ypos) : d_face_rect(), d_field_rect()
+mswpr::game_renderer::game_renderer(std::string_view title,
+                                    size_t field_width,
+                                    size_t field_height,
+                                    size_t xpos,
+                                    size_t ypos) :
+  d_face_rect(),
+  d_field_rect(),
+  d_window_width(static_cast<size_t>(2) * mswpr::layout::BORDER_WIDTH + mswpr::layout::CELL_WIDTH * field_width),
+  d_window_height(mswpr::layout::BOARD_OFFSET_Y + mswpr::layout::BORDER_WIDTH +
+                  mswpr::layout::CELL_HEIGHT * field_height + mswpr::layout::MENU_BAR_HEIGHT)
 {
   spdlog::get("engine")->info("mswpr version: {}.", mswpr::get_game_version());
 
-  d_window = init_window(title, xpos, ypos);
+  d_window = init_window(title, d_window_width, d_window_height, xpos, ypos);
   if (!d_window)
   {
     spdlog::get("engine")->error("Unable to create SDL_window: {}.", SDL_GetError());
@@ -79,14 +89,14 @@ mswpr::game_renderer::game_renderer(std::string_view title, size_t xpos, size_t 
   const std::filesystem::path path_to_skin = path_to_binary / "assets/winxpskin.bmp";
   d_texture_manager.init(d_renderer, path_to_skin.string());
 
-  const int face_x =
-    cfg::FIELD_WIDTH * mswpr::layout::CELL_WIDTH / 2 - mswpr::layout::FACE_WIDTH / 2 + mswpr::layout::BORDER_WIDTH;
+  const int face_x = static_cast<int>(field_width) * mswpr::layout::CELL_WIDTH / 2 - mswpr::layout::FACE_WIDTH / 2 +
+                     mswpr::layout::BORDER_WIDTH;
   d_face_rect = { face_x, mswpr::layout::HUD_OFFSET_Y, mswpr::layout::FACE_WIDTH, mswpr::layout::FACE_HEIGHT };
 
   d_field_rect = { mswpr::layout::BORDER_WIDTH,
                    mswpr::layout::BOARD_OFFSET_Y,
-                   mswpr::layout::CELL_WIDTH * cfg::FIELD_WIDTH,
-                   mswpr::layout::CELL_HEIGHT * cfg::FIELD_HEIGHT };
+                   static_cast<int>(mswpr::layout::CELL_WIDTH * field_width),
+                   static_cast<int>(mswpr::layout::CELL_HEIGHT * field_height) };
 
   if (!SDL_ShowWindow(d_window.get()))
   {
@@ -120,7 +130,7 @@ void mswpr::game_renderer::render(const mswpr::minefield& field,
   mswpr::mines_counter_renderer counter_renderer(d_texture_manager);
   counter_renderer.draw(counter);
 
-  mswpr::game_timer_renderer timer_renderer(d_texture_manager);
+  mswpr::game_timer_renderer timer_renderer(d_texture_manager, d_window_width);
   timer_renderer.draw(timer);
 
   d_texture_manager.draw(face, d_face_rect);
@@ -128,7 +138,7 @@ void mswpr::game_renderer::render(const mswpr::minefield& field,
   mswpr::minefield_renderer field_renderer(d_texture_manager);
   field_renderer.draw(field);
 
-  mswpr::border_renderer border(d_texture_manager);
+  mswpr::border_renderer border(d_texture_manager, field.get_width(), field.get_height());
   border.draw();
 
   d_menu_bar.draw(d_renderer);

@@ -3,8 +3,12 @@
 
 #include <SDL3/SDL_rect.h>
 
-mswpr::border_renderer::border_renderer(mswpr::texture_manager& i_texture_manager) :
-  d_texture_manager(i_texture_manager)
+mswpr::border_renderer::border_renderer(mswpr::texture_manager& i_texture_manager,
+                                        size_t i_field_width,
+                                        size_t i_field_height) :
+  d_texture_manager(i_texture_manager),
+  d_field_width(i_field_width),
+  d_field_height(i_field_height)
 {
 }
 
@@ -13,7 +17,7 @@ void mswpr::border_renderer::draw()
   using enum mswpr::border_type;
 
   const auto hud_inner_height = 2 * mswpr::layout::COUNTER_OFFSET_Y + mswpr::layout::COUNTER_HEIGHT;
-  const auto field_size = mswpr::layout::CELL_HEIGHT * cfg::FIELD_HEIGHT;
+  const auto field_height_px = mswpr::layout::CELL_HEIGHT * d_field_height;
 
   size_t row_y_pos = 0;
   size_t row_height = mswpr::layout::BORDER_HEIGHT_TOP;
@@ -28,7 +32,7 @@ void mswpr::border_renderer::draw()
   draw_row(row_y_pos, row_height, DIVIDER_LEFT, DIVIDER_MIDDLE, DIVIDER_RIGHT);
 
   row_y_pos += row_height;
-  row_height = field_size;
+  row_height = field_height_px;
   draw_row(row_y_pos, row_height, FIELD_LEFT, std::nullopt, FIELD_RIGHT);
 
   row_y_pos += row_height;
@@ -43,24 +47,23 @@ void mswpr::border_renderer::draw_row(std::size_t i_row_y_pos,
 {
   const auto row_y_pos_int = static_cast<int>(i_row_y_pos);
   const auto row_height_int = static_cast<int>(i_row_height);
-  const size_t window_width =
-    static_cast<size_t>(2) * mswpr::layout::BORDER_WIDTH + mswpr::layout::CELL_WIDTH * cfg::FIELD_WIDTH;
 
   const SDL_Rect left_rect = { .x = 0, .y = row_y_pos_int, .w = mswpr::layout::BORDER_WIDTH, .h = row_height_int };
   d_texture_manager.draw(i_left_segment, left_rect);
 
+  const int field_width_px = static_cast<int>(mswpr::layout::CELL_WIDTH * d_field_width);
+
   if (i_middle_segment)
   {
-    const SDL_Rect middle_rect = { .x = mswpr::layout::BORDER_WIDTH,
-                                   .y = row_y_pos_int,
-                                   .w = mswpr::layout::CELL_WIDTH * cfg::FIELD_WIDTH,
-                                   .h = row_height_int };
+    const SDL_Rect middle_rect = {
+      .x = mswpr::layout::BORDER_WIDTH, .y = row_y_pos_int, .w = field_width_px, .h = row_height_int
+    };
     d_texture_manager.draw(*i_middle_segment, middle_rect);
   }
 
-  const SDL_Rect right_rect = { .x = window_width - mswpr::layout::BORDER_WIDTH,
-                                .y = row_y_pos_int,
-                                .w = mswpr::layout::BORDER_WIDTH,
-                                .h = row_height_int };
+  const int right_segment_x = left_rect.w + field_width_px;
+  const SDL_Rect right_rect = {
+    .x = right_segment_x, .y = row_y_pos_int, .w = mswpr::layout::BORDER_WIDTH, .h = row_height_int
+  };
   d_texture_manager.draw(i_right_segment, right_rect);
 }

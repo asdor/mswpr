@@ -14,7 +14,7 @@ namespace mswpr
   class game_renderer
   {
   public:
-    game_renderer(std::string_view title, size_t xpos, size_t ypos);
+    game_renderer(std::string_view title, size_t field_width, size_t field_height, size_t xpos, size_t ypos);
 
     void render(const mswpr::minefield& field,
                 mswpr::face_type face,
@@ -38,6 +38,8 @@ namespace mswpr
 
     SDL_Rect d_face_rect;
     SDL_Rect d_field_rect;
+    size_t d_window_width;
+    size_t d_window_height;
 
     mswpr::menu_bar_renderer d_menu_bar;
   };

@@ -5,10 +5,6 @@
 
 namespace cfg
 {
-  inline constexpr size_t FIELD_WIDTH = 8;
-  inline constexpr size_t FIELD_HEIGHT = 8;
-  inline constexpr size_t MINES_CNT = 10;
-
   inline constexpr size_t FPS_LIMIT = 60;
   inline constexpr size_t FRAME_DELAY = 1000 / FPS_LIMIT;
 }  // namespace cfg

@@ -28,15 +28,19 @@ https://github.com/asdor/mswpr/
                                   mswpr::get_game_version());
     return text;
   }
+
+  constexpr size_t FIELD_WIDTH_LOCAL = 8;
+  constexpr size_t FIELD_HEIGHT_LOCAL = 8;
+  constexpr size_t MINES_CNT_LOCAL = 10;
 }
 
 namespace mswpr
 {
   game_engine::game_engine(std::string_view title, size_t xpos, size_t ypos) :
-    d_renderer(title, xpos, ypos),
-    d_minefield(cfg::FIELD_WIDTH, cfg::FIELD_HEIGHT, cfg::MINES_CNT),
+    d_renderer(title, FIELD_WIDTH_LOCAL, FIELD_HEIGHT_LOCAL, xpos, ypos),
+    d_minefield(FIELD_WIDTH_LOCAL, FIELD_HEIGHT_LOCAL, MINES_CNT_LOCAL),
     d_face_type(face_type::SMILE_NOT_PRESSED),
-    d_counter(cfg::MINES_CNT),
+    d_counter(MINES_CNT_LOCAL),
     d_state(d_minefield, d_face_type, d_counter, d_timer, spdlog::get("game")),
     d_frame_start_ticks(0),
     d_is_running(true)
