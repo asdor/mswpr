@@ -4,6 +4,8 @@
 #include "core/fwd.hpp"
 #include "gui/fwd.hpp"
 
+#include <cstddef>
+
 namespace mswpr
 {
   class game_timer_renderer
