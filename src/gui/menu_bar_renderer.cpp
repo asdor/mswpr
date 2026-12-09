@@ -11,7 +11,9 @@ namespace
   constexpr ImColor GRAY_COLOR{ 245, 245, 245 };
 }  // namespace
 
-mswpr::menu_bar_renderer::menu_bar_renderer() : d_clicked_item(mswpr::menu_clicked_item::NONE)
+mswpr::menu_bar_renderer::menu_bar_renderer() :
+  d_clicked_item(mswpr::menu_clicked_item::NONE),
+  d_selected_difficulty(mswpr::menu_clicked_item::DIFFICULTY_BEGINNER)
 {
   // set_menu_bar_style();
 }
@@ -37,6 +39,16 @@ mswpr::menu_clicked_item mswpr::menu_bar_renderer::get_clicked_item() const
   return d_clicked_item;
 }
 
+void mswpr::menu_bar_renderer::difficulty_menu_item(std::string_view item_label, mswpr::menu_clicked_item difficulty)
+{
+  const char* no_shortcut = nullptr;
+  if (ImGui::MenuItem(item_label.data(), no_shortcut, d_selected_difficulty == difficulty))
+  {
+    d_clicked_item = difficulty;
+    d_selected_difficulty = d_clicked_item;
+  }
+}
+
 void mswpr::menu_bar_renderer::draw_menu_bar()
 {
   if (ImGui::BeginMainMenuBar())
@@ -50,20 +62,9 @@ void mswpr::menu_bar_renderer::draw_menu_bar()
 
       ImGui::Separator();
 
-      if (ImGui::MenuItem("Beginner"))
-      {
-        d_clicked_item = mswpr::menu_clicked_item::DIFFICULTY_BEGINNER;
-      }
-
-      if (ImGui::MenuItem("Intermediate"))
-      {
-        d_clicked_item = mswpr::menu_clicked_item::DIFFICULTY_INTERMEDIATE;
-      }
-
-      if (ImGui::MenuItem("Expert"))
-      {
-        d_clicked_item = mswpr::menu_clicked_item::DIFFICULTY_EXPERT;
-      }
+      difficulty_menu_item("Beginner", mswpr::menu_clicked_item::DIFFICULTY_BEGINNER);
+      difficulty_menu_item("Intermediate", mswpr::menu_clicked_item::DIFFICULTY_INTERMEDIATE);
+      difficulty_menu_item("Expert", mswpr::menu_clicked_item::DIFFICULTY_EXPERT);
 
       if (ImGui::MenuItem("Custom..."))
       {
