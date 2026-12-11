@@ -62,7 +62,7 @@ https://github.com/asdor/mswpr/
       std::unreachable();
     }
   }
-}
+}  // namespace
 
 namespace mswpr
 {
