@@ -14,8 +14,7 @@ namespace
 {
   std::string get_help_text()
   {
-    const auto text = std::format(R"(
-mswpr
+    const auto text = std::format(R"(mswpr
 Based on Microsoft (R) Minesweeper
 Based on Brightsoft Minesweeper X
 Copyright (C) 2003-2017 Curtis Bright
@@ -24,8 +23,7 @@ Original by Robert Donner and Curt Johnson
 This product is FREEWARE
 
 Version {}
-https://github.com/asdor/mswpr/
-      )",
+https://github.com/asdor/mswpr/)",
                                   mswpr::get_game_version());
     return text;
   }
