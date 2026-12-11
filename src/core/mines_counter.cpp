@@ -1,28 +1,6 @@
 #include "core/mines_counter.hpp"
 
-#include <algorithm>
-#include <charconv>
-#include <cmath>
-#include <system_error>
-
-namespace
-{
-  size_t get_number_ranks(int counter)
-  {
-    static constexpr std::array<int, 3> RANK_TABLE = { 9, 99, 999 };
-
-    size_t rank = 0;
-    for (const int x : RANK_TABLE)
-    {
-      if (counter <= x)
-        return rank + 1;
-
-      ++rank;
-    }
-
-    return 3;
-  }
-}  // namespace
+#include <format>
 
 mswpr::mines_counter::mines_counter(size_t counter) : d_counter(static_cast<int>(counter))
 {
@@ -54,15 +32,9 @@ std::array<char, 3> mswpr::mines_counter::value_to_str() const
 {
   std::array<char, 3> str = { '0', '0', '0' };
 
-  int counter = d_counter;
-  if (d_counter < 0)
-  {
-    str[0] = '-';
-    counter = -counter;
-  }
+  if (d_counter > 999)
+    return str;
 
-  const size_t rank = get_number_ranks(counter);
-
-  std::to_chars(str.data() + (3 - rank), str.data() + str.size(), counter);
+  std::format_to_n(str.begin(), str.size(), "{:03}", d_counter);
   return str;
 }

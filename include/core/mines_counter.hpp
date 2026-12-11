@@ -2,6 +2,7 @@
 #define MSWPR_MINES_COUNTER_HPP
 
 #include <array>
+#include <cstddef>
 
 namespace mswpr
 {
