@@ -3,6 +3,7 @@
 #include <imgui.h>
 #include <imgui_impl_sdl3.h>
 #include <imgui_impl_sdlrenderer3.h>
+#include <spdlog/spdlog.h>
 
 namespace
 {
@@ -15,23 +16,22 @@ mswpr::menu_bar_renderer::menu_bar_renderer() :
   d_clicked_item(mswpr::menu_clicked_item::NONE),
   d_selected_difficulty(mswpr::menu_clicked_item::DIFFICULTY_BEGINNER)
 {
-  // set_menu_bar_style();
 }
 
-void mswpr::menu_bar_renderer::set_menu_bar_style() const
+void mswpr::menu_bar_renderer::set_menu_bar_style()
 {
+  if (ImGui::GetCurrentContext() == nullptr)
+  {
+    spdlog::get("engine")->error("No ImGui context when setting menu bar style.");
+    return;
+  }
+
   ImGuiStyle* style = &ImGui::GetStyle();
   style->Colors[ImGuiCol_MenuBarBg] = WHITE_COLOR;
   style->Colors[ImGuiCol_Text] = BLACK_COLOR;
   style->Colors[ImGuiCol_HeaderHovered] = GRAY_COLOR;
   style->Colors[ImGuiCol_PopupBg] = WHITE_COLOR;
   style->WindowBorderSize = 0.0f;
-}
-
-int mswpr::menu_bar_renderer::get_menu_bar_height() const
-{
-  const float menu_bar_frame_height = ImGui::GetFrameHeight();
-  return static_cast<int>(menu_bar_frame_height);
 }
 
 mswpr::menu_clicked_item mswpr::menu_bar_renderer::get_clicked_item() const

@@ -83,7 +83,7 @@ mswpr::game_renderer::game_renderer(std::string_view title,
 
   d_imgui_context_t = std::make_unique<mswpr::imgui_context_raii>(d_window, d_renderer);
   spdlog::get("engine")->info("ImGui context created.");
-  d_menu_bar.set_menu_bar_style();
+  mswpr::menu_bar_renderer::set_menu_bar_style();
 
   const std::filesystem::path path_to_binary = SDL_GetBasePath();
   const std::filesystem::path path_to_skin = path_to_binary / "assets/winxpskin.bmp";

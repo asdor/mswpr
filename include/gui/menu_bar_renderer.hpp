@@ -27,10 +27,8 @@ namespace mswpr
 
     void draw(mswpr::sdl_renderer_t renderer);
 
-    int get_menu_bar_height() const;
-
     menu_clicked_item get_clicked_item() const;
-    void set_menu_bar_style() const;
+    static void set_menu_bar_style();
 
   private:
     void draw_menu_bar();
