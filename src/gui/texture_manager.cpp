@@ -12,7 +12,7 @@
 
 namespace mswpr
 {
-  void texture_manager::init(mswpr::sdl_renderer_t renderer, std::string_view sprite_path)
+  void texture_manager::init(mswpr::sdl_renderer_t renderer, const std::string& sprite_path)
   {
     d_renderer = renderer;
     d_sprite_texture = load_texture(d_renderer, sprite_path);
@@ -121,9 +121,9 @@ namespace mswpr
     render_sprite(i_border, i_dst, d_border_config);
   }
 
-  mswpr::sdl_texture_t texture_manager::load_texture(mswpr::sdl_renderer_t renderer, std::string_view path)
+  mswpr::sdl_texture_t texture_manager::load_texture(mswpr::sdl_renderer_t renderer, const std::string& path)
   {
-    mswpr::sdl_texture_t texture(IMG_LoadTexture(renderer.get(), path.data()), mswpr::sdl_deleter{});
+    mswpr::sdl_texture_t texture(IMG_LoadTexture(renderer.get(), path.c_str()), mswpr::sdl_deleter{});
     if (!texture)
     {
       const auto err_msg = std::format("Failed to open {}, error: {}.", path, SDL_GetError());

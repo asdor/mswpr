@@ -3,7 +3,7 @@
 
 #include "gui/sdl_helper.hpp"
 
-#include <string_view>
+#include <string>
 
 namespace mswpr
 {
@@ -33,7 +33,7 @@ namespace mswpr
   private:
     void draw_menu_bar();
 
-    void difficulty_menu_item(std::string_view item_label, mswpr::menu_clicked_item difficulty);
+    void difficulty_menu_item(const std::string& item_label, mswpr::menu_clicked_item difficulty);
 
     menu_clicked_item d_clicked_item;
     menu_clicked_item d_selected_difficulty;

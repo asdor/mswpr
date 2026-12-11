@@ -13,14 +13,14 @@
 #include "gui/game_renderer.hpp"
 #include "gui/logger.hpp"
 
-#include <string_view>
+#include <string>
 
 namespace mswpr
 {
   class game_engine
   {
   public:
-    game_engine(std::string_view title, size_t xpos, size_t ypos);
+    game_engine(const std::string& title, size_t xpos, size_t ypos);
 
     bool running() const;
     void handle_input();

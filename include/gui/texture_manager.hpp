@@ -2,7 +2,7 @@
 #define MSWP_TEXTURE_MANAGER_HPP
 
 #include <array>
-#include <string_view>
+#include <string>
 
 #include "core/game_config.hpp"
 #include "core/types.hpp"
@@ -20,7 +20,7 @@ namespace mswpr
     // NOLINTNEXTLINE(cppcoreguidelines-pro-type-member-init)
     texture_manager() = default;
 
-    void init(mswpr::sdl_renderer_t renderer, std::string_view sprite_path);
+    void init(mswpr::sdl_renderer_t renderer, const std::string& sprite_path);
 
     void draw(mswpr::face_type i_face, SDL_Rect i_dst);
     void draw(mswpr::sprite_type i_sprite, SDL_Rect i_dst);
@@ -28,7 +28,7 @@ namespace mswpr
     void draw(mswpr::border_type i_border, SDL_Rect i_dst);
 
   private:
-    static mswpr::sdl_texture_t load_texture(mswpr::sdl_renderer_t renderer, std::string_view path);
+    static mswpr::sdl_texture_t load_texture(mswpr::sdl_renderer_t renderer, const std::string& path);
 
     static constexpr SDL_FRect rect_to_float_rect(SDL_Rect i_rect) noexcept
     {

@@ -7,14 +7,14 @@
 #include "gui/sdl_helper.hpp"
 #include "gui/texture_manager.hpp"
 
-#include <string_view>
+#include <string>
 
 namespace mswpr
 {
   class game_renderer
   {
   public:
-    game_renderer(std::string_view title, size_t field_width, size_t field_height, size_t xpos, size_t ypos);
+    game_renderer(const std::string& title, size_t field_width, size_t field_height, size_t xpos, size_t ypos);
 
     void resize_window(size_t field_width, size_t field_height);
 

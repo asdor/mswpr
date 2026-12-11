@@ -66,7 +66,7 @@ https://github.com/asdor/mswpr/
 
 namespace mswpr
 {
-  game_engine::game_engine(std::string_view title, size_t xpos, size_t ypos) :
+  game_engine::game_engine(const std::string& title, size_t xpos, size_t ypos) :
     d_renderer(title, BEGINNER_DIFFICULTY_PRESET.field_width, BEGINNER_DIFFICULTY_PRESET.field_height, xpos, ypos),
     d_minefield(BEGINNER_DIFFICULTY_PRESET),
     d_face_type(face_type::SMILE_NOT_PRESSED),

@@ -39,10 +39,10 @@ mswpr::menu_clicked_item mswpr::menu_bar_renderer::get_clicked_item() const
   return d_clicked_item;
 }
 
-void mswpr::menu_bar_renderer::difficulty_menu_item(std::string_view item_label, mswpr::menu_clicked_item difficulty)
+void mswpr::menu_bar_renderer::difficulty_menu_item(const std::string& item_label, mswpr::menu_clicked_item difficulty)
 {
   const char* no_shortcut = nullptr;
-  if (ImGui::MenuItem(item_label.data(), no_shortcut, d_selected_difficulty == difficulty))
+  if (ImGui::MenuItem(item_label.c_str(), no_shortcut, d_selected_difficulty == difficulty))
   {
     d_clicked_item = difficulty;
     d_selected_difficulty = d_clicked_item;

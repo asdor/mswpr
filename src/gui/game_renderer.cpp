@@ -26,7 +26,7 @@ namespace
     return x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h;
   }
 
-  mswpr::sdl_window_t init_window(std::string_view title,
+  mswpr::sdl_window_t init_window(const std::string& title,
                                   size_t window_width,
                                   size_t window_height,
                                   size_t xpos,
@@ -35,7 +35,7 @@ namespace
     spdlog::get("engine")->debug("Window size: {} x {}.", window_width, window_height);
 
     const SDL_PropertiesID props = SDL_CreateProperties();
-    SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, title.data());
+    SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, title.c_str());
     SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_X_NUMBER, static_cast<int64_t>(xpos));
     SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_Y_NUMBER, static_cast<int64_t>(ypos));
     SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, static_cast<int64_t>(window_width));
@@ -49,7 +49,7 @@ namespace
   }
 }  // namespace
 
-mswpr::game_renderer::game_renderer(std::string_view title,
+mswpr::game_renderer::game_renderer(const std::string& title,
                                     size_t field_width,
                                     size_t field_height,
                                     size_t xpos,
