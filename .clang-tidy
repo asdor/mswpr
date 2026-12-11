@@ -70,4 +70,4 @@ CheckOptions:
   - key: readability-braces-around-statements.ShortStatementLines
     value: 2
   - key: performance-unnecessary-value-param.AllowedTypes
-    value: mswpr::sdl_renderer_t;shared_ptr
+    value: mswpr::sdl_renderer_t;shared_ptr;mswpr::sdl_window_t
