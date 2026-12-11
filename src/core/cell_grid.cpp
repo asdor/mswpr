@@ -46,7 +46,7 @@ namespace mswpr
   void cell_grid::reset()
   {
     static constexpr cell EMPTY_CELL{};
-    std::fill(d_cells.begin(), d_cells.end(), EMPTY_CELL);
+    std::ranges::fill(d_cells, EMPTY_CELL);
   }
 
   void mswpr::cell_grid::place_values_around_mines()

@@ -36,7 +36,7 @@ std::vector<size_t> mswpr::glade_generator::get_mines_candidates(size_t i_x, siz
   std::vector<size_t> coords;
   for (size_t i = 0; i < d_width * d_height; ++i)
   {
-    if (auto it = std::find(glade.begin(), glade.end(), i); it == glade.end())
+    if (auto it = std::ranges::find(glade, i); it == glade.end())
     {
       coords.push_back(i);
     }
