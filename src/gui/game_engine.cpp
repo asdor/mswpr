@@ -30,19 +30,19 @@ https://github.com/asdor/mswpr/
     return text;
   }
 
-  constexpr mswpr::game_difficulty beginner_difficulty_preset{
+  constexpr mswpr::game_difficulty BEGINNER_DIFFICULTY_PRESET{
     .field_width = 8,
     .field_height = 8,
     .mines_count = 10,
   };
 
-  constexpr mswpr::game_difficulty intermediate_difficulty_preset{
+  constexpr mswpr::game_difficulty INTERMEDIATE_DIFFICULTY_PRESET{
     .field_width = 16,
     .field_height = 16,
     .mines_count = 40,
   };
 
-  constexpr mswpr::game_difficulty expert_difficulty_preset{
+  constexpr mswpr::game_difficulty EXPERT_DIFFICULTY_PRESET{
     .field_width = 30,
     .field_height = 16,
     .mines_count = 99,
@@ -53,11 +53,11 @@ https://github.com/asdor/mswpr/
     switch (menu_clicked_item)
     {
     case mswpr::menu_clicked_item::DIFFICULTY_BEGINNER:
-      return beginner_difficulty_preset;
+      return BEGINNER_DIFFICULTY_PRESET;
     case mswpr::menu_clicked_item::DIFFICULTY_INTERMEDIATE:
-      return intermediate_difficulty_preset;
+      return INTERMEDIATE_DIFFICULTY_PRESET;
     case mswpr::menu_clicked_item::DIFFICULTY_EXPERT:
-      return expert_difficulty_preset;
+      return EXPERT_DIFFICULTY_PRESET;
     default:
       std::unreachable();
     }
@@ -67,10 +67,10 @@ https://github.com/asdor/mswpr/
 namespace mswpr
 {
   game_engine::game_engine(std::string_view title, size_t xpos, size_t ypos) :
-    d_renderer(title, beginner_difficulty_preset.field_width, beginner_difficulty_preset.field_height, xpos, ypos),
-    d_minefield(beginner_difficulty_preset),
+    d_renderer(title, BEGINNER_DIFFICULTY_PRESET.field_width, BEGINNER_DIFFICULTY_PRESET.field_height, xpos, ypos),
+    d_minefield(BEGINNER_DIFFICULTY_PRESET),
     d_face_type(face_type::SMILE_NOT_PRESSED),
-    d_counter(beginner_difficulty_preset.mines_count),
+    d_counter(BEGINNER_DIFFICULTY_PRESET.mines_count),
     d_state(d_minefield, d_face_type, d_counter, d_timer, spdlog::get("game")),
     d_frame_start_ticks(0),
     d_is_running(true)
