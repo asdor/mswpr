@@ -38,8 +38,8 @@ namespace
     SDL_SetStringProperty(props, SDL_PROP_WINDOW_CREATE_TITLE_STRING, title.data());
     SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_X_NUMBER, static_cast<int64_t>(xpos));
     SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_Y_NUMBER, static_cast<int64_t>(ypos));
-    SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, window_width);
-    SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, window_height);
+    SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER, static_cast<int64_t>(window_width));
+    SDL_SetNumberProperty(props, SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER, static_cast<int64_t>(window_height));
     SDL_SetBooleanProperty(props, SDL_PROP_WINDOW_CREATE_HIDDEN_BOOLEAN, true);
 
     auto* window = SDL_CreateWindowWithProperties(props);
@@ -89,7 +89,7 @@ mswpr::game_renderer::game_renderer(std::string_view title,
   const std::filesystem::path path_to_skin = path_to_binary / "assets/winxpskin.bmp";
   d_texture_manager.init(d_renderer, path_to_skin.string());
 
-  const int face_x = static_cast<int>(field_width) * mswpr::layout::CELL_WIDTH / 2 - mswpr::layout::FACE_WIDTH / 2 +
+  const int face_x = static_cast<int>(field_width * mswpr::layout::CELL_WIDTH / 2 - mswpr::layout::FACE_WIDTH / 2) +
                      mswpr::layout::BORDER_WIDTH;
   d_face_rect = {
     .x = face_x, .y = mswpr::layout::HUD_OFFSET_Y, .w = mswpr::layout::FACE_WIDTH, .h = mswpr::layout::FACE_HEIGHT
@@ -114,7 +114,7 @@ void mswpr::game_renderer::resize_window(size_t field_width, size_t field_height
                     mswpr::layout::CELL_HEIGHT * field_height + mswpr::layout::MENU_BAR_HEIGHT;
   SDL_SetWindowSize(d_window.get(), static_cast<int>(d_window_width), static_cast<int>(d_window_height));
 
-  const int face_x = static_cast<int>(field_width) * mswpr::layout::CELL_WIDTH / 2 - mswpr::layout::FACE_WIDTH / 2 +
+  const int face_x = static_cast<int>(field_width * mswpr::layout::CELL_WIDTH / 2 - mswpr::layout::FACE_WIDTH / 2) +
                      mswpr::layout::BORDER_WIDTH;
   d_face_rect = {
     .x = face_x, .y = mswpr::layout::HUD_OFFSET_Y, .w = mswpr::layout::FACE_WIDTH, .h = mswpr::layout::FACE_HEIGHT

@@ -1,5 +1,7 @@
 #include "core/adjacent_cells_iterator.hpp"
 
+#include <utility>
+
 std::vector<mswpr::cell_coord> mswpr::fetch_adjacent_cells(mswpr::cell_coord i_coord,
                                                            std::size_t i_width,
                                                            std::size_t i_height)
@@ -17,7 +19,7 @@ std::vector<mswpr::cell_coord> mswpr::fetch_adjacent_cells(mswpr::cell_coord i_c
 
     const int x = x_i + x_ind;
     const int y = y_i + y_ind;
-    if (x < static_cast<int>(i_width) && y < static_cast<int>(i_height))
+    if (std::cmp_less(x, i_width) && std::cmp_less(y, i_height))
       neighbours.emplace_back(x, y);
   }
 
