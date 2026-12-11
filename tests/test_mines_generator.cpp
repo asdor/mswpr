@@ -21,42 +21,42 @@ namespace
   const test_data SIMPLE_SCENARIO{ .width = 5,
                                    .height = 5,
                                    .mines_cnt = 8,
-                                   .clicked_cell = { 2, 2 },
+                                   .clicked_cell = { .x = 2, .y = 2 },
                                    .expected_mines_cnt = 8 };
   const test_data ZERO_MINES{ .width = 5,
                               .height = 5,
                               .mines_cnt = 0,
-                              .clicked_cell = { 0, 0 },
+                              .clicked_cell = { .x = 0, .y = 0 },
                               .expected_mines_cnt = 0 };
   const test_data ALL_CELLS_ARE_MINES{ .width = 5,
                                        .height = 5,
                                        .mines_cnt = 25,
-                                       .clicked_cell = { 2, 2 },
+                                       .clicked_cell = { .x = 2, .y = 2 },
                                        .expected_mines_cnt = 24 };
   const test_data GREATER_THAN_FIELD_SIZE_MINES{ .width = 5,
                                                  .height = 5,
                                                  .mines_cnt = 28,
-                                                 .clicked_cell = { 2, 2 },
+                                                 .clicked_cell = { .x = 2, .y = 2 },
                                                  .expected_mines_cnt = 24 };
   const test_data FIRST_CLICK_IN_ANGLE{ .width = 5,
                                         .height = 5,
                                         .mines_cnt = 21,
-                                        .clicked_cell = { 0, 0 },
+                                        .clicked_cell = { .x = 0, .y = 0 },
                                         .expected_mines_cnt = 21 };
   const test_data SMALL_FIELD{ .width = 2,
                                .height = 2,
                                .mines_cnt = 2,
-                               .clicked_cell = { 0, 1 },
+                               .clicked_cell = { .x = 0, .y = 1 },
                                .expected_mines_cnt = 2 };
   const test_data HORIZONTAL_FIELD{ .width = 5,
                                     .height = 3,
                                     .mines_cnt = 4,
-                                    .clicked_cell = { 0, 1 },
+                                    .clicked_cell = { .x = 0, .y = 1 },
                                     .expected_mines_cnt = 4 };
   const test_data VERTICAL_FIELD{ .width = 3,
                                   .height = 5,
                                   .mines_cnt = 4,
-                                  .clicked_cell = { 1, 2 },
+                                  .clicked_cell = { .x = 1, .y = 2 },
                                   .expected_mines_cnt = 4 };
 }  // namespace
 
@@ -104,7 +104,7 @@ TEST(MinesGenerator, NotBombCellAfterGeneration)
   const size_t height = 5;
   const size_t mines_cnt = 24;
   static constexpr size_t ATTEMPTS = 100;
-  static constexpr mswpr::cell_coord CLICKED_CELL{ 0, 0 };
+  static constexpr mswpr::cell_coord CLICKED_CELL{ .x = 0, .y = 0 };
   const mswpr::glade_generator glade_generator(width, height, mines_cnt, CLICKED_CELL.x, CLICKED_CELL.y);
 
   for (size_t i = 0; i < ATTEMPTS; ++i)
@@ -137,13 +137,13 @@ TEST(MinesGenerator, EmptyGladeAroundFirstCell)
   const size_t height = 5;
   const size_t mines_cnt = 16;
   static constexpr size_t ATTEMPTS = 100;
-  static constexpr mswpr::cell_coord CLICKED_CELL{ 2, 2 };
+  static constexpr mswpr::cell_coord CLICKED_CELL{ .x = 2, .y = 2 };
 
   // clang-format off
   const std::vector<mswpr::cell_coord> adjacent_cordinates = {
-     { 1, 1 }, { 2, 1 }, { 3, 1 },
-     { 1, 2 }, CLICKED_CELL, { 3, 2 },
-     { 1, 3 }, { 2, 3 }, { 3, 3 }
+     { .x = 1, .y = 1 }, { .x = 2, .y = 1 }, { .x = 3, .y = 1 },
+     { .x = 1, .y = 2 }, CLICKED_CELL, { .x = 3, .y = 2 },
+     { .x = 1, .y = 3 }, { .x = 2, .y = 3 }, { .x = 3, .y = 3 }
   };
   // clang-format on
   const mswpr::glade_generator glade_generator(width, height, mines_cnt, CLICKED_CELL.x, CLICKED_CELL.y);

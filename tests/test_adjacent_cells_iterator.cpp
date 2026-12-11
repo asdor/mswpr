@@ -24,47 +24,108 @@ namespace
 
   std::vector<test_data> fetch_adjacent_cells_test_suite()
   {
-    static const test_data LEFT_TOP = {
-      .width = 5, .height = 5, .coord = { 0, 0 }, .expected_coords = { { 1, 0 }, { 0, 1 }, { 1, 1 } }
-    };
-    static const test_data RIGHT_TOP = {
-      .width = 5, .height = 5, .coord = { 4, 0 }, .expected_coords = { { 3, 0 }, { 3, 1 }, { 4, 1 } }
-    };
-    static const test_data LEFT_BOTTOM = {
-      .width = 5, .height = 5, .coord = { 0, 4 }, .expected_coords = { { 0, 3 }, { 1, 3 }, { 1, 4 } }
-    };
-    static const test_data RIGHT_BOTTOM = {
-      .width = 5, .height = 5, .coord = { 4, 4 }, .expected_coords = { { 3, 3 }, { 4, 3 }, { 3, 4 } }
-    };
+    static const test_data LEFT_TOP = { .width = 5,
+                                        .height = 5,
+                                        .coord = { .x = 0, .y = 0 },
+                                        .expected_coords = {
+                                          { .x = 1, .y = 0 },
+                                          { .x = 0, .y = 1 },
+                                          { .x = 1, .y = 1 },
+                                        } };
+    static const test_data RIGHT_TOP = { .width = 5,
+                                         .height = 5,
+                                         .coord = { .x = 4, .y = 0 },
+                                         .expected_coords = {
+                                           { .x = 3, .y = 0 },
+                                           { .x = 3, .y = 1 },
+                                           { .x = 4, .y = 1 },
+                                         } };
+    static const test_data LEFT_BOTTOM = { .width = 5,
+                                           .height = 5,
+                                           .coord = { .x = 0, .y = 4 },
+                                           .expected_coords = {
+                                             { .x = 0, .y = 3 },
+                                             { .x = 1, .y = 3 },
+                                             { .x = 1, .y = 4 },
+                                           } };
+    static const test_data RIGHT_BOTTOM = { .width = 5,
+                                            .height = 5,
+                                            .coord = { .x = 4, .y = 4 },
+                                            .expected_coords = {
+                                              { .x = 3, .y = 3 },
+                                              { .x = 4, .y = 3 },
+                                              { .x = 3, .y = 4 },
+                                            } };
     static const test_data TOP = { .width = 5,
                                    .height = 5,
-                                   .coord = { 2, 0 },
-                                   .expected_coords = { { 1, 0 }, { 3, 0 }, { 1, 1 }, { 2, 1 }, { 3, 1 } } };
+                                   .coord = { .x = 2, .y = 0 },
+                                   .expected_coords = {
+                                     { .x = 1, .y = 0 },
+                                     { .x = 3, .y = 0 },
+                                     { .x = 1, .y = 1 },
+                                     { .x = 2, .y = 1 },
+                                     { .x = 3, .y = 1 },
+                                   } };
     static const test_data RIGHT = { .width = 5,
                                      .height = 5,
-                                     .coord = { 4, 2 },
-                                     .expected_coords = { { 3, 1 }, { 4, 1 }, { 3, 2 }, { 3, 3 }, { 4, 3 } } };
+                                     .coord = { .x = 4, .y = 2 },
+                                     .expected_coords = {
+                                       { .x = 3, .y = 1 },
+                                       { .x = 4, .y = 1 },
+                                       { .x = 3, .y = 2 },
+                                       { .x = 3, .y = 3 },
+                                       { .x = 4, .y = 3 },
+                                     } };
     static const test_data BOTTOM = { .width = 5,
                                       .height = 5,
-                                      .coord = { 2, 4 },
-                                      .expected_coords = { { 1, 3 }, { 2, 3 }, { 3, 3 }, { 1, 4 }, { 3, 4 } } };
+                                      .coord = { .x = 2, .y = 4 },
+                                      .expected_coords = {
+                                        { .x = 1, .y = 3 },
+                                        { .x = 2, .y = 3 },
+                                        { .x = 3, .y = 3 },
+                                        { .x = 1, .y = 4 },
+                                        { .x = 3, .y = 4 },
+                                      } };
     static const test_data LEFT = { .width = 5,
                                     .height = 5,
-                                    .coord = { 0, 2 },
-                                    .expected_coords = { { 0, 1 }, { 1, 1 }, { 1, 2 }, { 0, 3 }, { 1, 3 } } };
-    static const test_data CENTRAL = {
-      .width = 5,
-      .height = 5,
-      .coord = { 2, 2 },
-      .expected_coords = { { 1, 1 }, { 2, 1 }, { 3, 1 }, { 1, 2 }, { 3, 2 }, { 1, 3 }, { 2, 3 }, { 3, 3 } }
+                                    .coord = { .x = 0, .y = 2 },
+                                    .expected_coords = {
+                                      { .x = 0, .y = 1 },
+                                      { .x = 1, .y = 1 },
+                                      { .x = 1, .y = 2 },
+                                      { .x = 0, .y = 3 },
+                                      { .x = 1, .y = 3 },
+                                    } };
+    static const test_data CENTRAL = { .width = 5,
+                                       .height = 5,
+                                       .coord = { .x = 2, .y = 2 },
+                                       .expected_coords = {
+                                         { .x = 1, .y = 1 },
+                                         { .x = 2, .y = 1 },
+                                         { .x = 3, .y = 1 },
+                                         { .x = 1, .y = 2 },
+                                         { .x = 3, .y = 2 },
+                                         { .x = 1, .y = 3 },
+                                         { .x = 2, .y = 3 },
+                                         { .x = 3, .y = 3 },
+                                       } };
+    static const test_data SLIM_HORIZONTAL_FIELD = { .width = 3,
+                                                     .height = 1,
+                                                     .coord = { .x = 1, .y = 0 },
+                                                     .expected_coords = {
+                                                       { .x = 0, .y = 0 },
+                                                       { .x = 2, .y = 0 },
+                                                     } };
+    static const test_data SLIM_VERTICAL_FIELD = { .width = 1,
+                                                   .height = 3,
+                                                   .coord = { .x = 0, .y = 1 },
+                                                   .expected_coords = {
+                                                     { .x = 0, .y = 0 },
+                                                     { .x = 0, .y = 2 },
+                                                   } };
+    static const test_data POINT_LIKE_FIELD = {
+      .width = 1, .height = 1, .coord = { .x = 0, .y = 0 }, .expected_coords = {}
     };
-    static const test_data SLIM_HORIZONTAL_FIELD = {
-      .width = 3, .height = 1, .coord = { 1, 0 }, .expected_coords = { { 0, 0 }, { 2, 0 } }
-    };
-    static const test_data SLIM_VERTICAL_FIELD = {
-      .width = 1, .height = 3, .coord = { 0, 1 }, .expected_coords = { { 0, 0 }, { 0, 2 } }
-    };
-    static const test_data POINT_LIKE_FIELD = { .width = 1, .height = 1, .coord = { 0, 0 }, .expected_coords = {} };
     return { LEFT_TOP,
              RIGHT_TOP,
              LEFT_BOTTOM,

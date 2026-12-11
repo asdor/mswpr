@@ -91,12 +91,14 @@ mswpr::game_renderer::game_renderer(std::string_view title,
 
   const int face_x = static_cast<int>(field_width) * mswpr::layout::CELL_WIDTH / 2 - mswpr::layout::FACE_WIDTH / 2 +
                      mswpr::layout::BORDER_WIDTH;
-  d_face_rect = { face_x, mswpr::layout::HUD_OFFSET_Y, mswpr::layout::FACE_WIDTH, mswpr::layout::FACE_HEIGHT };
+  d_face_rect = {
+    .x = face_x, .y = mswpr::layout::HUD_OFFSET_Y, .w = mswpr::layout::FACE_WIDTH, .h = mswpr::layout::FACE_HEIGHT
+  };
 
-  d_field_rect = { mswpr::layout::BORDER_WIDTH,
-                   mswpr::layout::BOARD_OFFSET_Y,
-                   static_cast<int>(mswpr::layout::CELL_WIDTH * field_width),
-                   static_cast<int>(mswpr::layout::CELL_HEIGHT * field_height) };
+  d_field_rect = { .x = mswpr::layout::BORDER_WIDTH,
+                   .y = mswpr::layout::BOARD_OFFSET_Y,
+                   .w = static_cast<int>(mswpr::layout::CELL_WIDTH * field_width),
+                   .h = static_cast<int>(mswpr::layout::CELL_HEIGHT * field_height) };
 
   if (!SDL_ShowWindow(d_window.get()))
   {
@@ -114,11 +116,13 @@ void mswpr::game_renderer::resize_window(size_t field_width, size_t field_height
 
   const int face_x = static_cast<int>(field_width) * mswpr::layout::CELL_WIDTH / 2 - mswpr::layout::FACE_WIDTH / 2 +
                      mswpr::layout::BORDER_WIDTH;
-  d_face_rect = { face_x, mswpr::layout::HUD_OFFSET_Y, mswpr::layout::FACE_WIDTH, mswpr::layout::FACE_HEIGHT };
-  d_field_rect = { mswpr::layout::BORDER_WIDTH,
-                   mswpr::layout::BOARD_OFFSET_Y,
-                   static_cast<int>(mswpr::layout::CELL_WIDTH * field_width),
-                   static_cast<int>(mswpr::layout::CELL_HEIGHT * field_height) };
+  d_face_rect = {
+    .x = face_x, .y = mswpr::layout::HUD_OFFSET_Y, .w = mswpr::layout::FACE_WIDTH, .h = mswpr::layout::FACE_HEIGHT
+  };
+  d_field_rect = { .x = mswpr::layout::BORDER_WIDTH,
+                   .y = mswpr::layout::BOARD_OFFSET_Y,
+                   .w = static_cast<int>(mswpr::layout::CELL_WIDTH * field_width),
+                   .h = static_cast<int>(mswpr::layout::CELL_HEIGHT * field_height) };
 }
 
 bool mswpr::game_renderer::is_inside_face(int mouse_x, int mouse_y)

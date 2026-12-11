@@ -59,7 +59,7 @@ namespace mswpr
         if (cell.is_bomb())
           continue;
 
-        const auto neighbours = fetch_adjacent_cells({ x, y }, d_width, d_height);
+        const auto neighbours = fetch_adjacent_cells({ .x = x, .y = y }, d_width, d_height);
         const auto is_bomb = [width = d_width, &cells = d_cells](cell_coord i_cell) {
           return cells[i_cell.y * width + i_cell.x].is_bomb();
         };

@@ -26,7 +26,7 @@ std::vector<size_t> mswpr::glade_generator::get_mines_candidates(size_t i_x, siz
   std::vector<size_t> glade = { cur_index };
   if (is_generate_glade)
   {
-    const auto neighbours_vec = fetch_adjacent_cells({ i_x, i_y }, d_width, d_height);
+    const auto neighbours_vec = fetch_adjacent_cells({ .x = i_x, .y = i_y }, d_width, d_height);
     for (const auto cell : neighbours_vec)
     {
       glade.push_back(cell.y * d_width + cell.x);
