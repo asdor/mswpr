@@ -14,6 +14,11 @@ add_executable(${PROJECT_NAME} MACOSX_BUNDLE WIN32
     ${CMAKE_BINARY_DIR}/src/gui/game_version.cpp
 )
 
+set_source_files_properties(${IMGUI_BACKENDS_SRC}
+    PROPERTIES
+        SKIP_LINTING ON
+)
+
 if (MSVC)
     target_link_options(${PROJECT_NAME} PRIVATE "/SUBSYSTEM:WINDOWS" "/ENTRY:mainCRTStartup")
 endif()
