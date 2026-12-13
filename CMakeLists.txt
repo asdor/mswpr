@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.28)
-project(mswpr VERSION 0.4.0 LANGUAGES CXX DESCRIPTION "mswpr, an open source C++ clone of Minesweeper X")
+project(mswpr VERSION 0.5.0 LANGUAGES CXX DESCRIPTION "mswpr, an open source C++ clone of Minesweeper X")
 
 message(STATUS "CMake version: ${CMAKE_VERSION}")
 message(STATUS "Description: ${PROJECT_DESCRIPTION}")
