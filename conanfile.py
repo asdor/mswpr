@@ -8,7 +8,6 @@ class MswprRecipe(ConanFile):
     settings = 'os', 'compiler', 'build_type', 'arch'
     generators = 'CMakeDeps'
     default_options = {
-        'sdl_image/*:shared': True,
         'sdl_image/*:with_jxl': False,
         'sdl_image/*:with_libjpeg': False,
         'sdl_image/*:with_libtiff': False,
@@ -17,7 +16,6 @@ class MswprRecipe(ConanFile):
         'sdl_image/*:with_avif': False,
 
         # SDL options
-        'sdl/*:shared': True,
         # Subsystems
         'sdl/*:audio': False,
         'sdl/*:video': True,
@@ -60,9 +58,12 @@ class MswprRecipe(ConanFile):
         'sdl/*:libiconv': False,
     }
 
-    def config_options(
+    def configure(
         self,
     ):
+        self.options['sdl_image/*'].shared = self.settings.os != 'Emscripten'
+        self.options['sdl/*'].shared = self.settings.os != 'Emscripten'
+
         self.options['sdl/*'].x11 = self.settings.os == 'Linux'
         self.options['sdl/*'].xinput = self.settings.os == 'Linux'
 
