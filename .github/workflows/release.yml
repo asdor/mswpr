@@ -125,10 +125,10 @@ jobs:
           uses: actions/download-artifact@v8
           with:
             name: mswpr-ubuntu-latest-emcc
-            path: site
+            path: site/dev
 
         - name: Use mswpr.html as site entry point
-          run: mv site/mswpr.html site/index.html
+          run: mv site/dev/mswpr.html site/dev/index.html
 
         - name: Upload Pages artifact
           uses: actions/upload-pages-artifact@v5
