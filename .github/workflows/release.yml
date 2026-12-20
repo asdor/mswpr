@@ -49,6 +49,8 @@ jobs:
 
       - name: Configure environment for current OS
         uses: ./.github/actions/configure_common_environment
+        with:
+          compiler: ${{ matrix.compiler }}
 
       - name: Build with CMake
         uses: ./.github/actions/run_cmake
