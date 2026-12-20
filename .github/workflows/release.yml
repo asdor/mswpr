@@ -23,8 +23,13 @@ jobs:
           - os: windows-latest
             build_type: release
             compiler: msvc
+          - os: ubuntu-latest
+            build_type: release
+            compiler: emcc
+            container: emscripten/emsdk:7.0.5
 
     runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container }}
     name: 'Build on ${{ matrix.os }}: ${{ matrix.compiler }} + ${{ matrix.build_type }}'
 
     steps:
@@ -51,16 +56,28 @@ jobs:
           preset-name: ${{ steps.preset-name.outputs.cmake-preset-name }}
           configure-options: '-DBUILD_TESTING=OFF'
           run-tests: false
-          run-packaging: true
+          run-packaging: ${{ matrix.compiler != 'emcc' }}
 
       - name: Upload the built artifact
-        if: matrix.build_type == 'release'
+        if: matrix.build_type == 'release' && matrix.compiler != 'emcc'
         uses: actions/upload-artifact@v7
         with:
           name: mswpr-${{ matrix.os }}-${{ matrix.compiler }}
           path: |
             build/dist/*.zip
             build/dist/*.tar.gz
+          retention-days: 1
+
+      - name: Upload the built artifact for Emscripten
+        if: matrix.build_type == 'release' && matrix.compiler == 'emcc'
+        uses: actions/upload-artifact@v7
+        with:
+          name: mswpr-${{ matrix.os }}-${{ matrix.compiler }}
+          path: |
+            build/mswpr.data
+            build/mswpr.js
+            build/mswpr.wasm
+            build/mswpr.html
           retention-days: 1
 
   release:

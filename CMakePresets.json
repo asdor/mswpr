@@ -310,6 +310,11 @@
             "name": "clang_release",
             "displayName": "Clang build package",
             "configurePreset": "clang_release"
+        },
+        {
+            "name": "emcc_release",
+            "displayName": "Emscripten build package",
+            "configurePreset": "emcc_release"
         }
     ]
 }
