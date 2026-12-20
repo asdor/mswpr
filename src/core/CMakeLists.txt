@@ -22,3 +22,10 @@ target_compile_options(${PROJECT_NAME}-core PUBLIC
     $<$<CXX_COMPILER_ID:MSVC>:
     /W4 /WX>
 )
+
+if (EMSCRIPTEN)
+  target_compile_options(${PROJECT_NAME}-core
+    PUBLIC
+        -fexceptions
+  )
+endif()

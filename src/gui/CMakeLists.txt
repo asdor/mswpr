@@ -50,6 +50,18 @@ add_custom_command(
     ${CMAKE_BINARY_DIR}/assets
 )
 
+if (EMSCRIPTEN)
+    target_link_options(${PROJECT_NAME}
+        PRIVATE
+            -fexceptions
+            "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/assets/ship/winxpskin.bmp@assets/winxpskin.bmp"
+    )
+    set_target_properties(${PROJECT_NAME}
+        PROPERTIES
+            SUFFIX ".html"
+    )
+endif()
+
 if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
     set(MSWPR_ICON_FILE "${CMAKE_SOURCE_DIR}/assets/do_not_ship/icons/mswpr.ico")
     configure_file(${CMAKE_SOURCE_DIR}/assets/do_not_ship/icons/app.rc.in "${CMAKE_BINARY_DIR}/assets/icons/app.rc")
