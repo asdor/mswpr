@@ -7,6 +7,7 @@
 
 #include <iostream>
 
+#ifdef __EMSCRIPTEN__
 namespace
 {
   void mswpr_emscripten_iter(void* user_data)
@@ -41,6 +42,7 @@ namespace
     }
   }
 }
+#endif
 
 int main()
 {
