@@ -123,6 +123,7 @@ namespace mswpr
 
   mswpr::sdl_texture_t texture_manager::load_texture(mswpr::sdl_renderer_t renderer, const std::string& path)
   {
+    spdlog::get("engine")->debug("Loading texture from path: {}.", path);
     mswpr::sdl_texture_t texture(IMG_LoadTexture(renderer.get(), path.c_str()), mswpr::sdl_deleter{});
     if (!texture)
     {
