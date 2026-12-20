@@ -105,3 +105,36 @@ jobs:
           uses: softprops/action-gh-release@v3
           with:
             files: dist/**
+
+  pages:
+      needs:
+        - build
+      name: Deploy Emscripten build to GitHub Pages
+      runs-on: ubuntu-latest
+      permissions:
+        pages: write
+        id-token: write
+      environment:
+        name: github-pages
+        url: ${{ steps.deployment.outputs.page_url }}
+      concurrency:
+        group: pages
+        cancel-in-progress: false
+      steps:
+        - name: Download Emscripten artifact
+          uses: actions/download-artifact@v8
+          with:
+            name: mswpr-ubuntu-latest-emcc
+            path: site
+
+        - name: Use mswpr.html as site entry point
+          run: mv site/mswpr.html site/index.html
+
+        - name: Upload Pages artifact
+          uses: actions/upload-pages-artifact@v5
+          with:
+            path: site
+
+        - name: Deploy to GitHub Pages
+          id: deployment
+          uses: actions/deploy-pages@v5
