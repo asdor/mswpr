@@ -153,6 +153,38 @@
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Debug"
             }
+        },
+        {
+            "name": "base_emcc_config",
+            "hidden": true,
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "environment": {
+                "CONAN_HOME": "${sourceDir}/.conan_local_cache"
+            },
+            "cacheVariables": {
+                "CONAN_COMMAND": "${sourceDir}/.venv/bin/conan",
+                "CMAKE_PROJECT_TOP_LEVEL_INCLUDES": "${sourceDir}/cmake/conan_provider.cmake",
+                "CONAN_HOST_PROFILE": "${sourceDir}/conan_profiles/emscripten"
+            }
+        },
+        {
+            "name": "emcc_debug",
+            "inherits": "base_emcc_config",
+            "displayName": "emcc debug configuration",
+            "description": "This build is for debug builds on Emscripten with emcc",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug"
+            }
+        },
+        {
+            "name": "emcc_release",
+            "inherits": "base_emcc_config",
+            "displayName": "emcc release configuration",
+            "description": "This build is for release builds on Emscripten with emcc",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
+            }
         }
     ],
     "buildPresets": [
@@ -185,6 +217,16 @@
             "name": "clang_debug",
             "displayName": "Clang debug build",
             "configurePreset": "clang_debug"
+        },
+        {
+            "name": "emcc_debug",
+            "displayName": "emcc debug build",
+            "configurePreset": "emcc_debug"
+        },
+        {
+            "name": "emcc_release",
+            "displayName": "emcc release build",
+            "configurePreset": "emcc_release"
         }
     ],
     "testPresets": [
@@ -232,6 +274,22 @@
             "name": "clang_debug",
             "displayName": "Clang debug test",
             "configurePreset": "clang_debug",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "emcc_debug",
+            "displayName": "emcc debug test",
+            "configurePreset": "emcc_debug",
+            "output": {
+                "outputOnFailure": true
+            }
+        },
+        {
+            "name": "emcc_release",
+            "displayName": "emcc release test",
+            "configurePreset": "emcc_release",
             "output": {
                 "outputOnFailure": true
             }

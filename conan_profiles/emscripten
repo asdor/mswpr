@@ -4,7 +4,6 @@ arch=wasm
 compiler=emcc
 compiler.version=3.1.73
 compiler.cppstd=23
-build_type=Debug
 
 [conf]
 tools.build:compiler_executables={'c':'/emsdk/upstream/emscripten/emcc', 'cpp':'/emsdk/upstream/emscripten/em++'}
