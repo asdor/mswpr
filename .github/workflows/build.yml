@@ -38,8 +38,17 @@ jobs:
           - os: windows-latest
             build_type: debug
             compiler: msvc
+          - os: ubuntu-latest
+            build_type: debug
+            compiler: emcc
+            container: emscripten/emsdk:7.0.5
+          - os: ubuntu-latest
+            build_type: release
+            compiler: emcc
+            container: emscripten/emsdk:7.0.5
 
     runs-on: ${{ matrix.os }}
+    container: ${{ matrix.container }}
     name: '${{ matrix.os }}: ${{ matrix.compiler }} + ${{ matrix.build_type }}'
 
     steps:
@@ -59,6 +68,8 @@ jobs:
 
       - name: Configure environment for current OS
         uses: ./.github/actions/configure_common_environment
+        with:
+          compiler: ${{ matrix.compiler }}
 
       - name: Build with CMake
         uses: ./.github/actions/run_cmake

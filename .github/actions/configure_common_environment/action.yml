@@ -1,5 +1,10 @@
 name: 'Configure common environment'
 description: 'Configure environment for current OS'
+inputs:
+  compiler:
+    description: 'Compiler used for the build'
+    required: false
+    default: ''
 
 runs:
   using: "composite"
@@ -16,3 +21,10 @@ runs:
         export PATH=$(brew --prefix llvm@18)/bin:$PATH
         export CC=$(brew --prefix llvm@18)/bin/clang
         export CXX=$(brew --prefix llvm@18)/bin/clang++
+
+    - name: Configure environment for Emscripten
+      if: runner.os == 'Linux' && inputs.compiler == 'emcc'
+      shell: bash
+      run: |
+        DEBIAN_FRONTEND=noninteractive apt -qq update
+        DEBIAN_FRONTEND=noninteractive apt install -y ninja-build
