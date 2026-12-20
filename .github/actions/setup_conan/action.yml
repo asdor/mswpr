@@ -17,7 +17,7 @@ runs:
       shell: bash
       run: |
           uv sync --locked --dev
-          CONAN_PIP_VERSION=$(uv run conan version --format=json | jq -r '.version' | tr . _)
+          CONAN_PIP_VERSION=$(uv run conan version --format=json | uv run python -c "import json, sys; print(json.load(sys.stdin)['version'])" | tr . _)
           echo "CONAN_PIP_VERSION=$CONAN_PIP_VERSION" >> "$GITHUB_ENV"
 
     - name: Cache Conan packages
