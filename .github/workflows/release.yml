@@ -85,6 +85,7 @@ jobs:
         - uses: actions/download-artifact@v8
           with:
             path: dist
+            pattern: mswpr-[0-9]*
             merge-multiple: true
             skip-decompress: true
 
@@ -114,7 +115,6 @@ jobs:
           uses: actions/download-artifact@v8
           with:
             pattern: mswpr-*-Emscripten-*.zip
-            path: site
 
         - name: Upload Pages artifact
           uses: actions/upload-pages-artifact@v5
