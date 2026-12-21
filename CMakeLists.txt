@@ -43,39 +43,41 @@ endif()
 
 include(GNUInstallDirs)
 
-install(
-    TARGETS ${PROJECT_NAME}
-    RUNTIME_DEPENDENCY_SET ${PROJECT_NAME}-deps
-    BUNDLE DESTINATION .
-    RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
-)
+if (NOT CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
+    install(
+        TARGETS ${PROJECT_NAME}
+        RUNTIME_DEPENDENCY_SET ${PROJECT_NAME}-deps
+        BUNDLE DESTINATION .
+        RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+    )
 
-install(
-    RUNTIME_DEPENDENCY_SET ${PROJECT_NAME}-deps
-    PRE_EXCLUDE_REGEXES
-        [[api-ms-win-.*]]
-        [[ext-ms-.*]]
-        [[hvsifiletrust\.dll]]
-        [[vcruntime.*\.dll]]
-        [[msvcp.*\.dll]]
-        [[setupapi\.dll]]
-        [[version\.dll]]
-        [[winmm\.dll]]
-        [[.*32\.dll]]
-        [[libc\.so\..*]] [[libgcc_s\.so\..*]] [[libm\.so\..*]] [[libstdc\+\+\.so\..*]]
-    POST_EXCLUDE_REGEXES
-        [[.*/system32/.*\.dll]]
-        [[^/lib.*]]
-        [[^/usr/lib.*]]
-    DIRECTORIES ${CONAN_RUNTIME_LIB_DIRS}
-    LIBRARY DESTINATION
-        $<IF:$<PLATFORM_ID:Darwin>,${PROJECT_NAME}.app/Contents/Frameworks,${CMAKE_INSTALL_BINDIR}>
-)
+    install(
+        RUNTIME_DEPENDENCY_SET ${PROJECT_NAME}-deps
+        PRE_EXCLUDE_REGEXES
+            [[api-ms-win-.*]]
+            [[ext-ms-.*]]
+            [[hvsifiletrust\.dll]]
+            [[vcruntime.*\.dll]]
+            [[msvcp.*\.dll]]
+            [[setupapi\.dll]]
+            [[version\.dll]]
+            [[winmm\.dll]]
+            [[.*32\.dll]]
+            [[libc\.so\..*]] [[libgcc_s\.so\..*]] [[libm\.so\..*]] [[libstdc\+\+\.so\..*]]
+        POST_EXCLUDE_REGEXES
+            [[.*/system32/.*\.dll]]
+            [[^/lib.*]]
+            [[^/usr/lib.*]]
+        DIRECTORIES ${CONAN_RUNTIME_LIB_DIRS}
+        LIBRARY DESTINATION
+            $<IF:$<PLATFORM_ID:Darwin>,${PROJECT_NAME}.app/Contents/Frameworks,${CMAKE_INSTALL_BINDIR}>
+    )
 
-install(
-    DIRECTORY ${CMAKE_SOURCE_DIR}/assets/ship/
-    DESTINATION $<IF:$<PLATFORM_ID:Darwin>,${PROJECT_NAME}.app/Contents/Resources,${CMAKE_INSTALL_BINDIR}>/assets
-)
+    install(
+        DIRECTORY ${CMAKE_SOURCE_DIR}/assets/ship/
+        DESTINATION $<IF:$<PLATFORM_ID:Darwin>,${PROJECT_NAME}.app/Contents/Resources,${CMAKE_INSTALL_BINDIR}>/assets
+    )
+endif()
 
 if (CMAKE_SYSTEM_NAME STREQUAL "Linux")
     set(CPACK_DEBIAN_PACKAGE_MAINTAINER "asdor")

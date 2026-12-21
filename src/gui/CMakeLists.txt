@@ -50,18 +50,6 @@ add_custom_command(
     ${CMAKE_BINARY_DIR}/assets
 )
 
-if (EMSCRIPTEN)
-    target_link_options(${PROJECT_NAME}
-        PRIVATE
-            -fexceptions
-            "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/assets/ship/winxpskin.bmp@assets/winxpskin.bmp"
-    )
-    set_target_properties(${PROJECT_NAME}
-        PROPERTIES
-            SUFFIX ".html"
-    )
-endif()
-
 if (CMAKE_SYSTEM_NAME STREQUAL "Windows")
     set(MSWPR_ICON_FILE "${CMAKE_SOURCE_DIR}/assets/do_not_ship/icons/mswpr.ico")
     configure_file(${CMAKE_SOURCE_DIR}/assets/do_not_ship/icons/app.rc.in "${CMAKE_BINARY_DIR}/assets/icons/app.rc")
@@ -102,5 +90,29 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
             MACOSX_BUNDLE_BUNDLE_VERSION "${MSWPR_VERSION}"
             MACOSX_BUNDLE_GUI_IDENTIFIER "${PROJECT_COMPANY_NAMESPACE}.${PROJECT_NAME}"
             MACOSX_BUNDLE_BUNDLE_NAME "${PROJECT_NAME}"
+    )
+elseif(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
+    target_link_options(${PROJECT_NAME}
+        PRIVATE
+            -fexceptions
+            "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/assets/ship/winxpskin.bmp@assets/winxpskin.bmp"
+    )
+    set_target_properties(${PROJECT_NAME}
+        PROPERTIES
+            SUFFIX ".html"
+    )
+
+    set(WASM_ARTIFACT_PREFIX "$<TARGET_FILE_DIR:${PROJECT_NAME}>/$<TARGET_FILE_BASE_NAME:${PROJECT_NAME}>")
+    install(
+        FILES $<TARGET_FILE:${PROJECT_NAME}>
+        DESTINATION site
+        RENAME index.html
+    )
+    install(
+        FILES
+            ${WASM_ARTIFACT_PREFIX}.js
+            ${WASM_ARTIFACT_PREFIX}.wasm
+            ${WASM_ARTIFACT_PREFIX}.data
+        DESTINATION site
     )
 endif()
