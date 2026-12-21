@@ -61,25 +61,13 @@ jobs:
           run-packaging: ${{ matrix.compiler != 'emcc' }}
 
       - name: Upload the built artifact
-        if: matrix.build_type == 'release' && matrix.compiler != 'emcc'
+        if: matrix.build_type == 'release'
         uses: actions/upload-artifact@v7
         with:
           name: mswpr-${{ matrix.os }}-${{ matrix.compiler }}
           path: |
             build/dist/*.zip
             build/dist/*.tar.gz
-          retention-days: 1
-
-      - name: Upload the built artifact for Emscripten
-        if: matrix.build_type == 'release' && matrix.compiler == 'emcc'
-        uses: actions/upload-artifact@v7
-        with:
-          name: mswpr-${{ matrix.os }}-${{ matrix.compiler }}
-          path: |
-            build/mswpr.data
-            build/mswpr.js
-            build/mswpr.wasm
-            build/mswpr.html
           retention-days: 1
 
   release:
@@ -106,10 +94,9 @@ jobs:
           with:
             files: dist/**
 
-  pages:
+  deploy_web_version_to_pages:
       needs:
         - build
-      name: Deploy Emscripten build to GitHub Pages
       runs-on: ubuntu-latest
       permissions:
         pages: write
@@ -125,10 +112,7 @@ jobs:
           uses: actions/download-artifact@v8
           with:
             name: mswpr-ubuntu-latest-emcc
-            path: site/dev
-
-        - name: Use mswpr.html as site entry point
-          run: mv site/dev/mswpr.html site/dev/index.html
+            path: site
 
         - name: Upload Pages artifact
           uses: actions/upload-pages-artifact@v5
@@ -138,3 +122,5 @@ jobs:
         - name: Deploy to GitHub Pages
           id: deployment
           uses: actions/deploy-pages@v5
+          with:
+            artifact_name: mswpr-web-version
