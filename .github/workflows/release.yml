@@ -58,7 +58,7 @@ jobs:
           preset-name: ${{ steps.preset-name.outputs.cmake-preset-name }}
           configure-options: '-DBUILD_TESTING=OFF'
           run-tests: false
-          run-packaging: ${{ matrix.compiler != 'emcc' }}
+          run-packaging: true
 
       - name: Upload the built artifact
         if: matrix.build_type == 'release'
