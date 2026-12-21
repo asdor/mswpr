@@ -117,6 +117,7 @@ jobs:
         - name: Upload Pages artifact
           uses: actions/upload-pages-artifact@v5
           with:
+            artifact_name: mswpr-web-version
             path: site
 
         - name: Deploy to GitHub Pages
