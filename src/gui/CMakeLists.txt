@@ -112,6 +112,11 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
         RENAME index.html
     )
     install(
+        FILES "${CMAKE_SOURCE_DIR}/assets/do_not_ship/icons/mswpr.ico"
+        DESTINATION site
+        RENAME favicon.ico
+    )
+    install(
         FILES
             ${WASM_ARTIFACT_PREFIX}.js
             ${WASM_ARTIFACT_PREFIX}.wasm
