@@ -12,6 +12,7 @@
 
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_messagebox.h>
+#include <SDL3/SDL_pixels.h>
 #include <imgui.h>
 #include <imgui_impl_sdl3.h>
 #include <imgui_impl_sdlrenderer3.h>
@@ -78,7 +79,7 @@ mswpr::game_renderer::game_renderer(const std::string& title,
     return;
   }
 
-  SDL_SetRenderDrawColor(d_renderer.get(), 190, 190, 190, 0);
+  SDL_SetRenderDrawColor(d_renderer.get(), 190, 190, 190, SDL_ALPHA_OPAQUE);
   spdlog::get("engine")->info("Renderer created.");
 
   d_imgui_context_t = std::make_unique<mswpr::imgui_context_raii>(d_window, d_renderer);
