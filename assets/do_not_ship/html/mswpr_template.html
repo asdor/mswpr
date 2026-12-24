@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-content: center;
+            justify-items: center;
+        }
+
+        /* the canvas *must not* have any border or padding, or mouse coords will be wrong */
+        #canvas {
+            display: block;
+            border: 0;
+            padding: 0;
+            outline: none;
+        }
+
+        #error {
+            font-family: sans-serif;
+        }
+    </style>
+</head>
+
+<body>
+    <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+    <p id="error" role="alert" hidden></p>
+
+    <script>
+        var canvasElement = document.getElementById('canvas');
+
+        var showError = (text) => {
+            var errorElement = document.getElementById('error');
+            errorElement.textContent = text;
+            errorElement.hidden = false;
+        };
+
+        canvasElement.addEventListener('webglcontextlost', (e) => {
+            e.preventDefault();
+            showError('WebGL context lost. Please reload the page.');
+        });
+
+        window.addEventListener('error', () => showError('Something went wrong, see the browser console.'));
+        window.addEventListener('unhandledrejection', () => showError('Something went wrong, see the browser console.'));
+
+        // Picked up by the emscripten-generated script; stdout/stderr go to the browser console.
+        var Module = { canvas: canvasElement };
+    </script>
+    {{{ SCRIPT }}}
+</body>
+
+</html>

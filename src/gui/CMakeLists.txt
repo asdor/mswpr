@@ -92,14 +92,17 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Darwin")
             MACOSX_BUNDLE_BUNDLE_NAME "${PROJECT_NAME}"
     )
 elseif(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
+    set(MSWPR_EMCC_HTML_FILE "${CMAKE_SOURCE_DIR}/assets/do_not_ship/html/mswpr_template.html")
     target_link_options(${PROJECT_NAME}
         PRIVATE
             -fexceptions
             "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/assets/ship/winxpskin.bmp@assets/winxpskin.bmp"
+            "SHELL:--shell-file ${MSWPR_EMCC_HTML_FILE}"
     )
     set_target_properties(${PROJECT_NAME}
         PROPERTIES
             SUFFIX ".html"
+            LINK_DEPENDS "${MSWPR_EMCC_HTML_FILE}"
     )
 
     set(WASM_ARTIFACT_PREFIX "$<TARGET_FILE_DIR:${PROJECT_NAME}>/$<TARGET_FILE_BASE_NAME:${PROJECT_NAME}>")
