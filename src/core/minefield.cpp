@@ -44,7 +44,7 @@ namespace mswpr
 
   const cell& minefield::operator[](size_t i_x, size_t i_y) const
   {
-    return d_grid(i_x, i_y);
+    return d_grid[i_x, i_y];
   }
 
   void minefield::reset()
@@ -56,13 +56,13 @@ namespace mswpr
 
   cell_state minefield::get_cell_state(size_t x, size_t y) const
   {
-    const auto cell = d_grid(x, y);
+    const auto cell = d_grid[x, y];
     return cell.get_state();
   }
 
   cell_value minefield::get_cell_value(size_t x, size_t y) const
   {
-    const auto cell = d_grid(x, y);
+    const auto cell = d_grid[x, y];
     return cell.get_value();
   }
 
@@ -73,20 +73,20 @@ namespace mswpr
 
   int minefield::get_value(size_t x, size_t y) const
   {
-    const auto cell = d_grid(x, y);
+    const auto cell = d_grid[x, y];
     return !cell.is_bomb() ? enum_to<int>(cell.get_value()) : -1;
   }
 
   void minefield::open_cell(size_t i_x, size_t i_y)
   {
-    auto& cell = d_grid(i_x, i_y);
+    auto& cell = d_grid[i_x, i_y];
     cell.set_state(cell_state::OPENED);
     --d_unopened_cnt;
   }
 
   void minefield::toggle_flag(size_t x, size_t y)
   {
-    auto& cell = d_grid(x, y);
+    auto& cell = d_grid[x, y];
     if (cell.is_flagged())
     {
       cell.set_state(cell_state::CLOSED);
@@ -99,7 +99,7 @@ namespace mswpr
 
   void minefield::detonate_bomb(size_t x, size_t y)
   {
-    auto& cell = d_grid(x, y);
+    auto& cell = d_grid[x, y];
     if (!cell.is_bomb())
       return;
 
@@ -109,7 +109,7 @@ namespace mswpr
 
   open_cell_result minefield::reveal_closed(size_t base_x, size_t base_y)
   {
-    auto& base_cell = d_grid(base_x, base_y);
+    auto& base_cell = d_grid[base_x, base_y];
     if (!base_cell.is_closed())
     {
       return open_cell_result::OPENED;
@@ -143,7 +143,7 @@ namespace mswpr
 
       for (const auto [x, y] : fetch_adjacent_cells(cell, d_width, d_height))
       {
-        auto& elem = d_grid(x, y);
+        auto& elem = d_grid[x, y];
         if (!visited[y * d_width + x] && (elem.is_empty()) && !elem.is_flagged())
         {
           cells.emplace(x, y);
@@ -165,7 +165,7 @@ namespace mswpr
     {
       for (size_t x = 0; x < d_width; ++x)
       {
-        auto& cell = d_grid(x, y);
+        auto& cell = d_grid[x, y];
         if (cell.is_bomb() && !cell.is_flagged())
         {
           toggle_flag(x, y);

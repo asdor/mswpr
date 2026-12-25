@@ -13,12 +13,12 @@ namespace mswpr
   {
   }
 
-  cell_grid::reference cell_grid::operator()(std::size_t i_x, std::size_t i_y)
+  cell_grid::reference cell_grid::operator[](std::size_t i_x, std::size_t i_y)
   {
     return d_cells[i_y * d_width + i_x];
   }
 
-  cell_grid::const_reference cell_grid::operator()(std::size_t i_x, std::size_t i_y) const
+  cell_grid::const_reference cell_grid::operator[](std::size_t i_x, std::size_t i_y) const
   {
     return d_cells[i_y * d_width + i_x];
   }
@@ -55,7 +55,7 @@ namespace mswpr
     {
       for (size_t x = 0; x < d_width; ++x)
       {
-        auto& cell = (*this)(x, y);
+        auto& cell = (*this)[x, y];
         if (cell.is_bomb())
           continue;
 

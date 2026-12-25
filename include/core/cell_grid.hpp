@@ -18,8 +18,8 @@ namespace mswpr
     using const_reference = std::vector<cell>::const_reference;
 
     cell_grid(std::size_t i_width, std::size_t i_height);
-    reference operator()(std::size_t i_x, std::size_t i_y);
-    const_reference operator()(std::size_t i_x, std::size_t i_y) const;
+    reference operator[](std::size_t i_x, std::size_t i_y);
+    const_reference operator[](std::size_t i_x, std::size_t i_y) const;
 
     void reset();
 
@@ -34,7 +34,7 @@ namespace mswpr
     {
       for (const auto [x, y] : i_generator())
       {
-        (*this)(x, y) = cell(cell_value::BOMB);
+        (*this)[x, y] = cell(cell_value::BOMB);
       }
 
       place_values_around_mines();
