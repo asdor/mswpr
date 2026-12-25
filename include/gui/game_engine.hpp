@@ -20,7 +20,7 @@ namespace mswpr
   class game_engine
   {
   public:
-    game_engine(const std::string& title, size_t xpos, size_t ypos);
+    game_engine(const std::string& title);
 
     bool running() const;
     void handle_input();

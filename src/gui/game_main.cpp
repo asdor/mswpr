@@ -47,12 +47,12 @@ namespace
 int main()
 {
 #ifdef __EMSCRIPTEN__
-  auto* engine = new mswpr::game_engine("mswpr", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+  auto* engine = new mswpr::game_engine("mswpr");
   emscripten_set_main_loop_arg(mswpr_emscripten_iter, engine, 0, false);
 #else
   try
   {
-    mswpr::game_engine engine("mswpr", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED);
+    mswpr::game_engine engine("mswpr");
 
     while (engine.running())
     {
