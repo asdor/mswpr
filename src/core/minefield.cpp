@@ -1,10 +1,11 @@
-#include <queue>
-
+#include "core/minefield.hpp"
 #include "core/adjacent_cells_iterator.hpp"
 #include "core/debug_utils.hpp"
 #include "core/game_difficulty.hpp"
-#include "core/minefield.hpp"
 #include "core/types.hpp"
+
+#include <mdspan>
+#include <queue>
 
 // namespace
 // {
@@ -129,29 +130,30 @@ namespace mswpr
 
     std::queue<cell_coord> cells;
     cells.emplace(base_x, base_y);
-    std::vector<bool> visited(d_width * d_height, false);
+    std::vector<int> visited(d_width * d_height, 0);
+    std::mdspan<int, std::dextents<int, 2>, std::layout_left> vis(visited.data(), d_width, d_height);
 
     while (!cells.empty())
     {
       auto cell = cells.front();
       cells.pop();
-      if (visited[cell.y * d_width + cell.x])
+      if (vis[cell.x, cell.y])
         continue;
 
       open_cell(cell.x, cell.y);
-      visited[cell.y * d_width + cell.x] = true;
+      vis[cell.x, cell.y] = 1;
 
       for (const auto [x, y] : fetch_adjacent_cells(cell, d_width, d_height))
       {
         auto& elem = d_grid[x, y];
-        if (!visited[y * d_width + x] && (elem.is_empty()) && !elem.is_flagged())
+        if (!vis[x, y] && elem.is_empty() && !elem.is_flagged())
         {
           cells.emplace(x, y);
         }
         else if (elem.is_closed() && !elem.is_flagged() && !elem.is_bomb())
         {
           open_cell(x, y);
-          visited[y * d_width + x] = true;
+          vis[x, y] = 1;
         }
       }
     }
