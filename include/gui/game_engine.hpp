@@ -13,6 +13,7 @@
 #include "gui/game_renderer.hpp"
 #include "gui/logger.hpp"
 
+#include <exception>
 #include <string>
 
 namespace mswpr
@@ -28,7 +29,13 @@ namespace mswpr
     void render();
     void limit_fps() const;
 
+    void run_game();
+
+    static void report_error(const std::exception& exception_instance);
+
   private:
+    void make_tick();
+
     void process_click(bool is_released, int key);
     void change_difficulty(mswpr::menu_clicked_item menu_clicked_item);
 

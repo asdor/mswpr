@@ -4,11 +4,15 @@
 #include "core/states/state_machine.hpp"
 #include "gui/game_version.hpp"
 
+#ifdef __EMSCRIPTEN__
+#  include <emscripten.h>
+#endif
 #include <SDL3/SDL.h>
 #include <imgui_impl_sdl3.h>
 #include <spdlog/spdlog.h>
 
 #include <format>
+#include <iostream>
 
 namespace
 {
@@ -221,4 +225,54 @@ namespace mswpr
     }
   }
 
+  void game_engine::make_tick()
+  {
+    handle_input();
+    update();
+    render();
+  }
+
+#ifdef __EMSCRIPTEN__
+  void game_engine::run_game()
+  {
+    static constexpr int fps = 0;
+    static constexpr bool simulate_infinite_loop = true;
+
+    emscripten_set_main_loop_arg(
+      [](void* user_data) {
+        auto* engine_ptr = static_cast<mswpr::game_engine*>(user_data);
+        try
+        {
+          engine_ptr->make_tick();
+          if (engine_ptr->running())
+            return;
+        }
+        catch (std::exception& e)
+        {
+          mswpr::game_engine::report_error(e);
+        }
+
+        emscripten_cancel_main_loop();
+      },
+      this,
+      fps,
+      simulate_infinite_loop);
+  }
+
+#else
+
+  void game_engine::run_game()
+  {
+    while (running())
+    {
+      make_tick();
+      limit_fps();
+    }
+  }
+#endif
+
+  void game_engine::report_error(const std::exception& exception_instance)
+  {
+    std::cerr << "The game was terminated with exception: " << exception_instance.what() << '\n';
+  }
 }  // namespace mswpr
