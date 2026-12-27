@@ -4,6 +4,7 @@
 #include <compare>
 #include <cstddef>
 #include <type_traits>
+#include <variant>
 
 namespace mswpr
 {
@@ -30,20 +31,51 @@ namespace mswpr
     NOT_FLAGGED_BOMB
   };
 
-  struct cell
+  class number
   {
   public:
-    constexpr cell() noexcept : d_value(cell_value::EMPTY), d_state(cell_state::CLOSED)
-    {
-    }
-
-    constexpr cell(cell_value i_value) noexcept : d_value(i_value), d_state(cell_state::CLOSED)
+    constexpr number(cell_value value) : d_value(value), d_state(cell_state::CLOSED)
     {
     }
 
     cell_value get_value() const;
     cell_state get_state() const;
-    void set_state(cell_state i_state);
+    void set_state(cell_state new_state);
+
+  private:
+    cell_value d_value;
+    cell_state d_state;
+  };
+
+  class bomb
+  {
+  public:
+    constexpr bomb() : d_state(cell_state::CLOSED)
+    {
+    }
+
+    cell_value get_value() const;
+    cell_state get_state() const;
+    void set_state(cell_state new_state);
+
+  private:
+    cell_state d_state;
+  };
+
+  class cell
+  {
+  public:
+    constexpr cell(cell_value value) : d_cell(std::in_place_type<number>, value)
+    {
+    }
+
+    constexpr cell() : cell(cell_value::EMPTY)
+    {
+    }
+
+    cell_value get_value() const;
+    cell_state get_state() const;
+    void set_state(cell_state new_state);
 
     bool is_empty() const;
     bool is_bomb() const;
@@ -55,8 +87,7 @@ namespace mswpr
     bool is_not_flagged_bomb() const;
 
   private:
-    cell_value d_value;
-    cell_state d_state;
+    std::variant<number, bomb> d_cell;
   };
   static_assert(std::is_trivially_copyable_v<cell>);
   static_assert(std::is_trivially_move_constructible_v<cell>);
