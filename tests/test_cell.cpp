@@ -5,7 +5,7 @@
 TEST(Cell, DefaultConstructor)
 {
   const mswpr::cell cell;
-  EXPECT_EQ(cell.get_value(), mswpr::cell_value::EMPTY);
+  EXPECT_EQ(cell.get_value(), mswpr::cell_value::BOMB);
   EXPECT_EQ(cell.get_state(), mswpr::cell_state::CLOSED);
 }
 

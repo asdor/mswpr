@@ -65,11 +65,11 @@ namespace mswpr
   class cell
   {
   public:
-    constexpr cell(cell_value value) : d_cell(std::in_place_type<number>, value)
+    constexpr cell() : d_cell(std::in_place_type<bomb>)
     {
     }
 
-    constexpr cell() : cell(cell_value::EMPTY)
+    constexpr cell(cell_value value) : d_cell(std::in_place_type<number>, value)
     {
     }
 

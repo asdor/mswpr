@@ -4,10 +4,15 @@
 
 #include <algorithm>
 
+namespace
+{
+  constexpr mswpr::cell EMPTY_CELL{ mswpr::cell_value::EMPTY };
+}
+
 namespace mswpr
 {
   cell_grid::cell_grid(std::size_t i_width, std::size_t i_height) :
-    d_cells(i_width * i_height),
+    d_cells(i_width * i_height, EMPTY_CELL),
     d_width(i_width),
     d_height(i_height)
   {
@@ -45,7 +50,6 @@ namespace mswpr
 
   void cell_grid::reset()
   {
-    static constexpr cell EMPTY_CELL{};
     std::ranges::fill(d_cells, EMPTY_CELL);
   }
 
