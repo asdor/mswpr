@@ -50,11 +50,6 @@ namespace mswpr
     return d_state;
   }
 
-  void number::set_state(cell_state new_state)
-  {
-    d_state = new_state;
-  }
-
   open_cell_result bomb::open()
   {
     switch (d_state)
@@ -85,9 +80,9 @@ namespace mswpr
     return d_state;
   }
 
-  void bomb::set_state(cell_state new_state)
+  void bomb::tmp_set_not_flagged_bomb()
   {
-    d_state = new_state;
+    d_state = cell_state::NOT_FLAGGED_BOMB;
   }
 
   open_cell_result cell::open()
@@ -110,9 +105,12 @@ namespace mswpr
     return std::visit([](const auto& x) { return x.get_state(); }, d_cell);
   }
 
-  void cell::set_state(cell_state new_state)
+  void cell::tmp_set_not_flagged_bomb()
   {
-    return std::visit([new_state](auto& x) { x.set_state(new_state); }, d_cell);
+    if (auto* bomb_cell = std::get_if<mswpr::bomb>(&d_cell))
+    {
+      bomb_cell->tmp_set_not_flagged_bomb();
+    }
   }
 
   bool cell::is_empty() const

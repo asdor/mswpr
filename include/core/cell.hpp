@@ -50,7 +50,6 @@ namespace mswpr
 
     cell_value get_value() const;
     cell_state get_state() const;
-    void set_state(cell_state new_state);
 
   private:
     cell_value d_value;
@@ -69,7 +68,9 @@ namespace mswpr
 
     cell_value get_value() const;
     cell_state get_state() const;
-    void set_state(cell_state new_state);
+
+    // This temporary method should gone once flagging bombs at the end of ther game will be moved to renderer
+    void tmp_set_not_flagged_bomb();
 
   private:
     cell_state d_state;
@@ -91,7 +92,7 @@ namespace mswpr
 
     cell_value get_value() const;
     cell_state get_state() const;
-    void set_state(cell_state new_state);
+    void tmp_set_not_flagged_bomb();
 
     bool is_empty() const;
     bool is_bomb() const;

@@ -34,7 +34,7 @@ namespace mswpr
     {
       for (const auto [x, y] : i_generator())
       {
-        (*this)[x, y] = cell(cell_value::BOMB);
+        (*this)[x, y] = cell{};
       }
 
       place_values_around_mines();

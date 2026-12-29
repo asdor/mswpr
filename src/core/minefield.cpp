@@ -172,7 +172,7 @@ namespace mswpr
     {
       if (cell.is_bomb() && !cell.is_flagged() && !cell.is_detonated())
       {
-        cell.set_state(cell_state::NOT_FLAGGED_BOMB);
+        cell.tmp_set_not_flagged_bomb();
       }
     }
   }
