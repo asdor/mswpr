@@ -31,7 +31,7 @@ namespace mswpr
     NOT_FLAGGED_BOMB
   };
 
-  enum class open_result
+  enum class open_cell_result
   {
     IGNORED,
     OPENED,
@@ -45,7 +45,7 @@ namespace mswpr
     {
     }
 
-    open_result open();
+    open_cell_result open();
     void toggle_flag();
 
     cell_value get_value() const;
@@ -64,7 +64,7 @@ namespace mswpr
     {
     }
 
-    open_result open();
+    open_cell_result open();
     void toggle_flag();
 
     cell_value get_value() const;
@@ -86,7 +86,7 @@ namespace mswpr
     {
     }
 
-    open_result open();
+    open_cell_result open();
     void toggle_flag();
 
     cell_value get_value() const;

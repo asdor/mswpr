@@ -20,16 +20,16 @@ namespace
 
 namespace mswpr
 {
-  open_result number::open()
+  open_cell_result number::open()
   {
     switch (d_state)
     {
     case cell_state::OPENED:
     case cell_state::FLAGGED:
-      return open_result::IGNORED;
+      return open_cell_result::IGNORED;
     case cell_state::CLOSED:
       d_state = cell_state::OPENED;
-      return open_result::OPENED;
+      return open_cell_result::OPENED;
     default:
       std::unreachable();
     }
@@ -55,16 +55,16 @@ namespace mswpr
     d_state = new_state;
   }
 
-  open_result bomb::open()
+  open_cell_result bomb::open()
   {
     switch (d_state)
     {
     case cell_state::FLAGGED:
-      return open_result::IGNORED;
+      return open_cell_result::IGNORED;
     case cell_state::OPENED:
     case cell_state::CLOSED:
       d_state = cell_state::OPENED;
-      return open_result::DETONATED;
+      return open_cell_result::DETONATED;
     default:
       std::unreachable();
     }
@@ -90,7 +90,7 @@ namespace mswpr
     d_state = new_state;
   }
 
-  open_result cell::open()
+  open_cell_result cell::open()
   {
     return std::visit([](auto& x) { return x.open(); }, d_cell);
   }

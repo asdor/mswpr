@@ -9,11 +9,6 @@
 
 namespace mswpr
 {
-  enum class open_cell_result
-  {
-    OPENED,
-    DETONATED
-  };
 
   class minefield
   {
