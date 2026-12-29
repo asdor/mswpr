@@ -130,7 +130,7 @@ TEST(Minefield, IsDetonated)
   const auto cell = field[0, 0];
 
   ASSERT_FALSE(cell.is_closed());
-  ASSERT_FALSE(cell.is_opened());
+  ASSERT_TRUE(cell.is_opened());
   ASSERT_FALSE(cell.is_flagged());
   ASSERT_TRUE(cell.is_detonated());
 }

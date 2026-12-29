@@ -19,7 +19,7 @@ TEST(Cell, CellValueConstructor)
 TEST(Cell, CopyConstructor)
 {
   mswpr::cell cell(mswpr::cell_value::TWO);
-  cell.set_state(mswpr::cell_state::OPENED);
+  EXPECT_EQ(cell.open(), mswpr::open_result::OPENED);
 
   const mswpr::cell another_cell = cell;
   EXPECT_EQ(another_cell.get_value(), mswpr::cell_value::TWO);
@@ -29,7 +29,7 @@ TEST(Cell, CopyConstructor)
 TEST(Cell, MoveConstructor)
 {
   mswpr::cell cell(mswpr::cell_value::TWO);
-  cell.set_state(mswpr::cell_state::OPENED);
+  EXPECT_EQ(cell.open(), mswpr::open_result::OPENED);
 
   const mswpr::cell another_cell(std::move(cell));  // NOLINT(performance-move-const-arg)
   EXPECT_EQ(another_cell.get_value(), mswpr::cell_value::TWO);
@@ -44,8 +44,8 @@ TEST(Cell, SetValue)
 
 TEST(Cell, SetState)
 {
-  mswpr::cell cell;
-  cell.set_state(mswpr::cell_state::OPENED);
+  mswpr::cell cell(mswpr::cell_value::TWO);
+  EXPECT_EQ(cell.open(), mswpr::open_result::OPENED);
   EXPECT_EQ(cell.get_state(), mswpr::cell_state::OPENED);
 }
 
@@ -57,41 +57,91 @@ TEST(Cell, IsEmpty)
 
 TEST(Cell, IsBomb)
 {
-  const mswpr::cell cell(mswpr::cell_value::BOMB);
+  const mswpr::cell cell;
   EXPECT_TRUE(cell.is_bomb());
 }
 
 TEST(Cell, IsClosed)
 {
   mswpr::cell cell;
-  cell.set_state(mswpr::cell_state::CLOSED);
   EXPECT_TRUE(cell.is_closed());
 }
 
 TEST(Cell, IsOpened)
 {
-  mswpr::cell cell;
-  cell.set_state(mswpr::cell_state::OPENED);
+  mswpr::cell cell(mswpr::cell_value::TWO);
+  EXPECT_EQ(cell.open(), mswpr::open_result::OPENED);
   EXPECT_TRUE(cell.is_opened());
-}
-
-TEST(Cell, IsFlagged)
-{
-  mswpr::cell cell;
-  cell.set_state(mswpr::cell_state::FLAGGED);
-  EXPECT_TRUE(cell.is_flagged());
 }
 
 TEST(Cell, IsDetonated)
 {
   mswpr::cell cell;
-  cell.set_state(mswpr::cell_state::DETONATED);
-  EXPECT_TRUE(cell.is_detonated());
+  EXPECT_EQ(cell.open(), mswpr::open_result::DETONATED);
 }
 
-TEST(Cell, IsNotFlaggedBomb)
+TEST(Cell, ToggleFlagOnBomb)
 {
   mswpr::cell cell;
-  cell.set_state(mswpr::cell_state::NOT_FLAGGED_BOMB);
-  EXPECT_TRUE(cell.is_not_flagged_bomb());
+  cell.toggle_flag();
+  EXPECT_TRUE(cell.is_flagged());
+  cell.toggle_flag();
+  EXPECT_FALSE(cell.is_flagged());
+}
+
+TEST(Cell, ToggleFlagOnNumber)
+{
+  mswpr::cell cell(mswpr::cell_value::TWO);
+  cell.toggle_flag();
+  EXPECT_TRUE(cell.is_flagged());
+  cell.toggle_flag();
+  EXPECT_FALSE(cell.is_flagged());
+}
+
+TEST(Cell, FlagIsNotToggledIfCellIsOpened)
+{
+  mswpr::cell cell(mswpr::cell_value::TWO);
+  EXPECT_EQ(cell.open(), mswpr::open_result::OPENED);
+  cell.toggle_flag();
+  EXPECT_FALSE(cell.is_flagged());
+}
+
+TEST(Cell, NumberOnOpen_WasClosed)
+{
+  mswpr::cell cell(mswpr::cell_value::TWO);
+  EXPECT_EQ(cell.open(), mswpr::open_result::OPENED);
+}
+
+TEST(Cell, NumberOnOpen_WasOpened)
+{
+  mswpr::cell cell(mswpr::cell_value::TWO);
+  EXPECT_EQ(cell.open(), mswpr::open_result::OPENED);
+  EXPECT_EQ(cell.open(), mswpr::open_result::IGNORED);
+}
+
+TEST(Cell, NumberOnOpen_WasFlagged)
+{
+  mswpr::cell cell(mswpr::cell_value::TWO);
+  cell.toggle_flag();
+  EXPECT_EQ(cell.open(), mswpr::open_result::IGNORED);
+}
+
+TEST(Cell, BombOnOpen_WasClosed)
+{
+  mswpr::cell cell;
+  EXPECT_EQ(cell.open(), mswpr::open_result::DETONATED);
+}
+
+TEST(Cell, BombOnOpen_WasDetonated)
+{
+  mswpr::cell cell;
+  EXPECT_EQ(cell.open(), mswpr::open_result::DETONATED);
+  EXPECT_EQ(cell.open(), mswpr::open_result::DETONATED);
+}
+
+TEST(Cell, BombOnOpen_WasFlagged)
+{
+  mswpr::cell cell;
+  cell.toggle_flag();
+  EXPECT_EQ(cell.open(), mswpr::open_result::IGNORED);
 }

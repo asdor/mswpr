@@ -2,8 +2,44 @@
 
 #include <variant>
 
+namespace
+{
+  mswpr::cell_state toggle_flag(mswpr::cell_state current_state)
+  {
+    switch (current_state)
+    {
+    case mswpr::cell_state::CLOSED:
+      return mswpr::cell_state::FLAGGED;
+    case mswpr::cell_state::FLAGGED:
+      return mswpr::cell_state::CLOSED;
+    default:
+      return current_state;
+    }
+  }
+}
+
 namespace mswpr
 {
+  open_result number::open()
+  {
+    switch (d_state)
+    {
+    case cell_state::OPENED:
+    case cell_state::FLAGGED:
+      return open_result::IGNORED;
+    case cell_state::CLOSED:
+      d_state = cell_state::OPENED;
+      return open_result::OPENED;
+    default:
+      std::unreachable();
+    }
+  }
+
+  void number::toggle_flag()
+  {
+    d_state = ::toggle_flag(d_state);
+  }
+
   cell_value number::get_value() const
   {
     return d_value;
@@ -19,6 +55,26 @@ namespace mswpr
     d_state = new_state;
   }
 
+  open_result bomb::open()
+  {
+    switch (d_state)
+    {
+    case cell_state::FLAGGED:
+      return open_result::IGNORED;
+    case cell_state::OPENED:
+    case cell_state::CLOSED:
+      d_state = cell_state::OPENED;
+      return open_result::DETONATED;
+    default:
+      std::unreachable();
+    }
+  }
+
+  void bomb::toggle_flag()
+  {
+    d_state = ::toggle_flag(d_state);
+  }
+
   cell_value bomb::get_value() const
   {
     return cell_value::BOMB;
@@ -32,6 +88,16 @@ namespace mswpr
   void bomb::set_state(cell_state new_state)
   {
     d_state = new_state;
+  }
+
+  open_result cell::open()
+  {
+    return std::visit([](auto& x) { return x.open(); }, d_cell);
+  }
+
+  void cell::toggle_flag()
+  {
+    return std::visit([](auto& x) { x.toggle_flag(); }, d_cell);
   }
 
   cell_value cell::get_value() const
@@ -76,7 +142,7 @@ namespace mswpr
 
   bool cell::is_detonated() const
   {
-    return get_state() == cell_state::DETONATED;
+    return is_bomb() && is_opened();
   }
 
   bool cell::is_not_flagged_bomb() const

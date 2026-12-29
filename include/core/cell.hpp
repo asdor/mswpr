@@ -31,12 +31,22 @@ namespace mswpr
     NOT_FLAGGED_BOMB
   };
 
+  enum class open_result
+  {
+    IGNORED,
+    OPENED,
+    DETONATED
+  };
+
   class number
   {
   public:
     constexpr number(cell_value value) : d_value(value), d_state(cell_state::CLOSED)
     {
     }
+
+    open_result open();
+    void toggle_flag();
 
     cell_value get_value() const;
     cell_state get_state() const;
@@ -53,6 +63,9 @@ namespace mswpr
     constexpr bomb() : d_state(cell_state::CLOSED)
     {
     }
+
+    open_result open();
+    void toggle_flag();
 
     cell_value get_value() const;
     cell_state get_state() const;
@@ -72,6 +85,9 @@ namespace mswpr
     constexpr cell(cell_value value) : d_cell(std::in_place_type<number>, value)
     {
     }
+
+    open_result open();
+    void toggle_flag();
 
     cell_value get_value() const;
     cell_state get_state() const;
