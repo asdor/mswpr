@@ -1,7 +1,9 @@
 #ifndef MSWPR_MINEFIELD_RENDERER_HPP
 #define MSWPR_MINEFIELD_RENDERER_HPP
 
+#include "core/cell.hpp"
 #include "core/fwd.hpp"
+#include "core/types.hpp"
 #include "gui/fwd.hpp"
 
 namespace mswpr
@@ -11,6 +13,9 @@ namespace mswpr
   public:
     minefield_renderer(mswpr::texture_manager& texture_manager);
     void draw(const minefield& field);
+
+    static mswpr::sprite_type get_sprite_for_bomb(mswpr::cell_state state);
+    static mswpr::sprite_type get_sprite_for_number(mswpr::cell_state state, mswpr::cell_value value);
 
   private:
     mswpr::texture_manager& d_texture_manager;

@@ -11,6 +11,38 @@ mswpr::minefield_renderer::minefield_renderer(mswpr::texture_manager& texture_ma
 {
 }
 
+mswpr::sprite_type mswpr::minefield_renderer::get_sprite_for_bomb(mswpr::cell_state state)
+{
+  switch (state)
+  {
+  case mswpr::cell_state::CLOSED:
+    return mswpr::sprite_type::EMPTY_CLOSED;
+  case mswpr::cell_state::FLAGGED:
+    return mswpr::sprite_type::FLAG;
+  case mswpr::cell_state::OPENED:
+    return mswpr::sprite_type::BOMB_RED;
+  case mswpr::cell_state::NOT_FLAGGED_BOMB:
+    return mswpr::sprite_type::BOMB_FAILED;
+  default:
+    return mswpr::sprite_type::EMPTY_CLOSED;
+  }
+}
+
+mswpr::sprite_type mswpr::minefield_renderer::get_sprite_for_number(mswpr::cell_state state, mswpr::cell_value value)
+{
+  switch (state)
+  {
+  case mswpr::cell_state::CLOSED:
+    return mswpr::sprite_type::EMPTY_CLOSED;
+  case mswpr::cell_state::FLAGGED:
+    return mswpr::sprite_type::FLAG;
+  case mswpr::cell_state::OPENED:
+    return mswpr::to_sprite<mswpr::sprite_type, mswpr::sprite_type::EMPTY_OPENED>(value);
+  default:
+    return mswpr::sprite_type::EMPTY_CLOSED;
+  }
+}
+
 void mswpr::minefield_renderer::draw(const minefield& field)
 {
   for (size_t y = 0; y < field.get_height(); ++y)
@@ -20,32 +52,16 @@ void mswpr::minefield_renderer::draw(const minefield& field)
       const auto cell_x = static_cast<int>(x * mswpr::layout::CELL_WIDTH) + mswpr::layout::BORDER_WIDTH;
       const auto cell_y = static_cast<int>(y * mswpr::layout::CELL_HEIGHT) + mswpr::layout::BOARD_OFFSET_Y;
       const SDL_Rect dst_rect = {
-        .x = cell_x, .y = cell_y, .w = mswpr::layout::CELL_WIDTH, .h = mswpr::layout::CELL_HEIGHT
+        .x = cell_x,
+        .y = cell_y,
+        .w = mswpr::layout::CELL_WIDTH,
+        .h = mswpr::layout::CELL_HEIGHT,
       };
 
-      sprite_type sprite = sprite_type::EMPTY_CLOSED;
       auto state = field.get_cell_state(x, y);
-
-      switch (state)
-      {
-      case cell_state::CLOSED:
-        sprite = sprite_type::EMPTY_CLOSED;
-        break;
-      case cell_state::FLAGGED:
-        sprite = sprite_type::FLAG;
-        break;
-      case cell_state::OPENED:
-        sprite = to_sprite<sprite_type, sprite_type::EMPTY_OPENED>(field.get_cell_value(x, y));
-        break;
-      case cell_state::DETONATED:
-        sprite = sprite_type::BOMB_RED;
-        break;
-      case cell_state::NOT_FLAGGED_BOMB:
-        sprite = sprite_type::BOMB_FAILED;
-        break;
-      default:
-        break;
-      }
+      const auto sprite = (field.get_cell_value(x, y) == cell_value::BOMB)
+                            ? get_sprite_for_bomb(state)
+                            : get_sprite_for_number(state, field.get_cell_value(x, y));
 
       d_texture_manager.draw(sprite, dst_rect);
     }
