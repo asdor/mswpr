@@ -1,5 +1,6 @@
 #include "gui/minefield_renderer.hpp"
 #include "core/game_config.hpp"
+#include "core/game_view_data.hpp"
 #include "core/minefield.hpp"
 #include "core/types.hpp"
 #include "gui/texture_manager.hpp"
@@ -43,7 +44,7 @@ mswpr::sprite_type mswpr::minefield_renderer::get_sprite_for_number(mswpr::cell_
   }
 }
 
-void mswpr::minefield_renderer::draw(const minefield& field)
+void mswpr::minefield_renderer::draw(const mswpr::game_view_data& view_data, const minefield& field)
 {
   for (size_t y = 0; y < field.get_height(); ++y)
   {

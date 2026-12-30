@@ -8,11 +8,13 @@ namespace mswpr
                                mswpr::face_type& face_type,
                                mswpr::mines_counter& counter,
                                mswpr::game_timer& timer,
+                               mswpr::game_view_data& view_data,
                                std::shared_ptr<spdlog::logger> i_logger) :
     d_minefield(minefield),
     d_face_type(face_type),
     d_counter(counter),
     d_timer(timer),
+    d_view_data(view_data),
     d_logger(i_logger),
     d_state(std::in_place_type<generating_state>, *this)
   {
@@ -46,6 +48,11 @@ namespace mswpr
   void state_machine::new_game()
   {
     set_state<mswpr::generating_state>();
+  }
+
+  game_view_data& state_machine::get_view_data()
+  {
+    return d_view_data;
   }
 
   void state_machine::on_left_face_click(bool is_released)

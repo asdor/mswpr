@@ -18,7 +18,8 @@ namespace mswpr
 
     void resize_window(size_t field_width, size_t field_height);
 
-    void render(const mswpr::minefield& field,
+    void render(const mswpr::game_view_data& view_data,
+                const mswpr::minefield& field,
                 mswpr::face_type face,
                 const mswpr::mines_counter& counter,
                 const mswpr::game_timer& timer);

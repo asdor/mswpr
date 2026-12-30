@@ -12,7 +12,7 @@ namespace mswpr
   {
   public:
     minefield_renderer(mswpr::texture_manager& texture_manager);
-    void draw(const minefield& field);
+    void draw(const mswpr::game_view_data& view_data, const minefield& field);
 
     static mswpr::sprite_type get_sprite_for_bomb(mswpr::cell_state state);
     static mswpr::sprite_type get_sprite_for_number(mswpr::cell_state state, mswpr::cell_value value);

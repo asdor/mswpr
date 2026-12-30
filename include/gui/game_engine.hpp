@@ -4,6 +4,7 @@
 #define SDL_MAIN_HANDLED
 
 #include "core/game_timer.hpp"
+#include "core/game_view_data.hpp"
 #include "core/minefield.hpp"
 #include "core/mines_counter.hpp"
 #include "core/states/ending_state.hpp"
@@ -46,6 +47,7 @@ namespace mswpr
     mswpr::face_type d_face_type;
     mswpr::mines_counter d_counter;
     mswpr::game_timer d_timer;
+    mswpr::game_view_data d_view_data;
 
     mswpr::state_machine d_state;
 

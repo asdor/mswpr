@@ -1,5 +1,6 @@
 #include "core/game_difficulty.hpp"
 #include "core/game_timer.hpp"
+#include "core/game_view_data.hpp"
 #include "core/minefield.hpp"
 #include "core/mines_counter.hpp"
 #include "core/states/generating_state.hpp"
@@ -37,7 +38,7 @@ protected:
                                   .mines_count = mocked_mines_generator.get_mines_cnt() }),
     face(mswpr::face_type::SMILE_NOT_PRESSED),
     counter(field.get_bomb_cnt()),
-    st_machine(field, face, counter, timer, init_test_logger())
+    st_machine(field, face, counter, timer, view_data, init_test_logger())
   {
     field.generate(mocked_mines_generator);
   }
@@ -55,6 +56,7 @@ public:
   mswpr::face_type face;
   mswpr::mines_counter counter;
   mswpr::game_timer timer;
+  mswpr::game_view_data view_data;
   mswpr::state_machine st_machine;
 };
 

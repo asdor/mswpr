@@ -22,6 +22,7 @@ namespace mswpr
                   mswpr::face_type& face_type,
                   mswpr::mines_counter& counter,
                   mswpr::game_timer& timer,
+                  mswpr::game_view_data& view_data,
                   std::shared_ptr<spdlog::logger> i_logger);
 
     template<class NewState, class... Args>
@@ -45,6 +46,7 @@ namespace mswpr
     void set_face(mswpr::face_type face);
     mswpr::mines_counter& get_counter();
     mswpr::game_timer& get_timer();
+    game_view_data& get_view_data();
     std::shared_ptr<spdlog::logger> get_logger();
 
   private:
@@ -52,6 +54,7 @@ namespace mswpr
     mswpr::face_type& d_face_type;
     mswpr::mines_counter& d_counter;
     mswpr::game_timer& d_timer;
+    game_view_data& d_view_data;
     std::shared_ptr<spdlog::logger> d_logger;
 
     using state_t = std::variant<generating_state, playing_state, ending_state>;

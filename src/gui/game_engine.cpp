@@ -1,6 +1,7 @@
 #include "gui/game_engine.hpp"
 #include "core/game_config.hpp"
 #include "core/game_difficulty.hpp"
+#include "core/game_view_data.hpp"
 #include "core/states/state_machine.hpp"
 #include "gui/game_version.hpp"
 
@@ -77,7 +78,7 @@ namespace mswpr
     d_minefield(BEGINNER_DIFFICULTY_PRESET),
     d_face_type(face_type::SMILE_NOT_PRESSED),
     d_counter(BEGINNER_DIFFICULTY_PRESET.mines_count),
-    d_state(d_minefield, d_face_type, d_counter, d_timer, spdlog::get("game")),
+    d_state(d_minefield, d_face_type, d_counter, d_timer, d_view_data, spdlog::get("game")),
     d_frame_start_ticks(0),
     d_is_running(true)
   {
@@ -207,7 +208,7 @@ namespace mswpr
 
   void game_engine::render()
   {
-    d_renderer.render(d_minefield, d_face_type, d_counter, d_timer);
+    d_renderer.render(d_view_data, d_minefield, d_face_type, d_counter, d_timer);
   }
 
   void game_engine::update()

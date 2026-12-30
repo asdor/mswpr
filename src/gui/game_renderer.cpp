@@ -1,5 +1,6 @@
 #include "gui/game_renderer.hpp"
 #include "core/game_config.hpp"
+#include "core/game_view_data.hpp"
 #include "core/minefield.hpp"
 #include "gui/border_renderer.hpp"
 #include "gui/game_timer_renderer.hpp"
@@ -141,7 +142,8 @@ mswpr::menu_clicked_item mswpr::game_renderer::get_menu_clicked_item() const
   return d_menu_bar.get_clicked_item();
 }
 
-void mswpr::game_renderer::render(const mswpr::minefield& field,
+void mswpr::game_renderer::render(const mswpr::game_view_data& view_data,
+                                  const mswpr::minefield& field,
                                   mswpr::face_type face,
                                   const mswpr::mines_counter& counter,
                                   const mswpr::game_timer& timer)
@@ -157,7 +159,7 @@ void mswpr::game_renderer::render(const mswpr::minefield& field,
   d_texture_manager.draw(face, d_face_rect);
 
   mswpr::minefield_renderer field_renderer(d_texture_manager);
-  field_renderer.draw(field);
+  field_renderer.draw(view_data, field);
 
   mswpr::border_renderer border(d_texture_manager, field.get_width(), field.get_height());
   border.draw();
