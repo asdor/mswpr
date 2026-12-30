@@ -2,6 +2,7 @@
 #include "core/game_config.hpp"
 #include "core/game_view_data.hpp"
 #include "core/minefield.hpp"
+#include "core/sprite_selector.hpp"
 #include "core/types.hpp"
 #include "gui/texture_manager.hpp"
 
@@ -10,38 +11,6 @@
 mswpr::minefield_renderer::minefield_renderer(mswpr::texture_manager& texture_manager) :
   d_texture_manager(texture_manager)
 {
-}
-
-mswpr::sprite_type mswpr::minefield_renderer::get_sprite_for_bomb(mswpr::cell_state state, bool is_ending)
-{
-  switch (state)
-  {
-  case mswpr::cell_state::CLOSED:
-    return is_ending ? mswpr::sprite_type::BOMB_FAILED : mswpr::sprite_type::EMPTY_CLOSED;
-  case mswpr::cell_state::FLAGGED:
-    return mswpr::sprite_type::FLAG;
-  case mswpr::cell_state::OPENED:
-    return mswpr::sprite_type::BOMB_RED;
-  default:
-    return mswpr::sprite_type::EMPTY_CLOSED;
-  }
-}
-
-mswpr::sprite_type mswpr::minefield_renderer::get_sprite_for_number(mswpr::cell_state state,
-                                                                    mswpr::cell_value value,
-                                                                    bool /*is_ending*/)
-{
-  switch (state)
-  {
-  case mswpr::cell_state::CLOSED:
-    return mswpr::sprite_type::EMPTY_CLOSED;
-  case mswpr::cell_state::FLAGGED:
-    return mswpr::sprite_type::FLAG;
-  case mswpr::cell_state::OPENED:
-    return mswpr::to_sprite<mswpr::sprite_type, mswpr::sprite_type::EMPTY_OPENED>(value);
-  default:
-    return mswpr::sprite_type::EMPTY_CLOSED;
-  }
 }
 
 void mswpr::minefield_renderer::draw(const mswpr::game_view_data& view_data, const minefield& field)
