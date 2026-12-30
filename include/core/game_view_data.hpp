@@ -8,6 +8,8 @@ namespace mswpr
   public:
     game_view_data();
 
+    void reset();
+
     void set_ending(bool is_ending);
     bool is_ending() const;
 

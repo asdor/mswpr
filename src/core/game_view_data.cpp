@@ -4,6 +4,11 @@ mswpr::game_view_data::game_view_data() : d_is_ending(false)
 {
 }
 
+void mswpr::game_view_data::reset()
+{
+  d_is_ending = false;
+}
+
 void mswpr::game_view_data::set_ending(bool is_ending)
 {
   d_is_ending = is_ending;

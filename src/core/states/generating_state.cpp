@@ -20,7 +20,7 @@ namespace mswpr
     field.reset();
     state_machine.get_counter().reset(field.get_bomb_cnt());
     state_machine.get_timer().reset();
-    state_machine.get_view_data().set_ending(false);
+    state_machine.get_view_data().reset();
 
     get_logger()->info("Generating field with width: {}, height: {}, mines: {}.",
                        field.get_width(),
