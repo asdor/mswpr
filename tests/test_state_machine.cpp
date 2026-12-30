@@ -144,7 +144,7 @@ TEST_F(state_machine_transition_test, FromPlaying_OnLeftFieldClick_Demined)
   EXPECT_FALSE(timer.is_running());
   EXPECT_EQ(face, mswpr::face_type::BOSS);
   EXPECT_EQ(counter.get_value(), 0);
-  EXPECT_FALSE(view_data.is_ending());
+  EXPECT_EQ(view_data.get_cells_view_mode(), mswpr::cells_view_mode::AS_VICTORY);
 }
 
 TEST_F(state_machine_transition_test, FromPlaying_OnLeftFieldClick_OnBomb)
@@ -159,7 +159,7 @@ TEST_F(state_machine_transition_test, FromPlaying_OnLeftFieldClick_OnBomb)
   ASSERT_TRUE(st_machine.is_in_state<mswpr::ending_state>());
   EXPECT_FALSE(timer.is_running());
   EXPECT_EQ(face, mswpr::face_type::DEAD);
-  EXPECT_TRUE(view_data.is_ending());
+  EXPECT_EQ(view_data.get_cells_view_mode(), mswpr::cells_view_mode::AS_DEFEAT);
 }
 
 TEST_F(state_machine_transition_test, FromPlaying_OnRightFieldClick)
@@ -183,11 +183,11 @@ TEST_F(state_machine_transition_test, FromEnding_OnLeftFaceClick)
 TEST_F(state_machine_transition_test, FromEnding_OnLeftFaceClick_Resetting)
 {
   change_state<mswpr::ending_state>(mswpr::ending_state::params{ .is_victory = false });
-  view_data.set_ending(true);
+  view_data.set_cells_view_mode(mswpr::cells_view_mode::AS_DEFEAT);
 
   st_machine.on_left_face_click(RELEASED);
   ASSERT_TRUE(st_machine.is_in_state<mswpr::generating_state>());
-  EXPECT_FALSE(view_data.is_ending());
+  EXPECT_EQ(view_data.get_cells_view_mode(), mswpr::cells_view_mode::AS_PLAYING);
 }
 
 TEST_F(state_machine_transition_test, FromEnding_OnLeftFieldClick)

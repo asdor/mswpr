@@ -1,11 +1,13 @@
 #include "core/sprite_selector.hpp"
+#include "core/game_view_data.hpp"
 
-mswpr::sprite_type mswpr::get_sprite_for_bomb(mswpr::cell_state state, bool is_ending)
+mswpr::sprite_type mswpr::get_sprite_for_bomb(mswpr::cell_state state, mswpr::cells_view_mode cells_view_mode)
 {
   switch (state)
   {
   case mswpr::cell_state::CLOSED:
-    return is_ending ? mswpr::sprite_type::BOMB_FAILED : mswpr::sprite_type::EMPTY_CLOSED;
+    return cells_view_mode == cells_view_mode::AS_DEFEAT ? mswpr::sprite_type::BOMB_FAILED
+                                                         : mswpr::sprite_type::EMPTY_CLOSED;
   case mswpr::cell_state::FLAGGED:
     return mswpr::sprite_type::FLAG;
   case mswpr::cell_state::OPENED:
@@ -17,7 +19,7 @@ mswpr::sprite_type mswpr::get_sprite_for_bomb(mswpr::cell_state state, bool is_e
 
 mswpr::sprite_type mswpr::get_sprite_for_number(mswpr::cell_state state,
                                                 mswpr::cell_value value,
-                                                bool /*is_ending*/)
+                                                mswpr::cells_view_mode /*cells_view_mode*/)
 {
   switch (state)
   {

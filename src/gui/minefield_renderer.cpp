@@ -29,10 +29,10 @@ void mswpr::minefield_renderer::draw(const mswpr::game_view_data& view_data, con
       };
 
       const auto state = field.get_cell_state(x, y);
-      const auto is_ending = view_data.is_ending();
+      const auto cells_view_mode = view_data.get_cells_view_mode();
       const auto sprite = (field.get_cell_value(x, y) == cell_value::BOMB)
-                            ? get_sprite_for_bomb(state, is_ending)
-                            : get_sprite_for_number(state, field.get_cell_value(x, y), is_ending);
+                            ? get_sprite_for_bomb(state, cells_view_mode)
+                            : get_sprite_for_number(state, field.get_cell_value(x, y), cells_view_mode);
 
       d_texture_manager.draw(sprite, dst_rect);
     }

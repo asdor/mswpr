@@ -150,19 +150,4 @@ namespace mswpr
 
     return open_cell_result::OPENED;
   }
-
-  void minefield::flag_bombs()
-  {
-    for (size_t y = 0; y < d_height; ++y)
-    {
-      for (size_t x = 0; x < d_width; ++x)
-      {
-        auto& cell = d_grid[x, y];
-        if (cell.is_bomb() && !cell.is_flagged())
-        {
-          toggle_flag(x, y);
-        }
-      }
-    }
-  }
 }  // namespace mswpr

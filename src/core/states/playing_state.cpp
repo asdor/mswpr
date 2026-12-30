@@ -32,12 +32,12 @@ namespace mswpr
 
     if (field.reveal_closed(x, y) == open_cell_result::DETONATED)
     {
-      state_machine.get_view_data().set_ending(true);
+      state_machine.get_view_data().set_cells_view_mode(mswpr::cells_view_mode::AS_DEFEAT);
       state_machine.set_state<ending_state>(ending_state::params{ .is_victory = false });
     }
     else if (field.is_deminied())
     {
-      field.flag_bombs();
+      state_machine.get_view_data().set_cells_view_mode(mswpr::cells_view_mode::AS_VICTORY);
       state_machine.get_counter().reset(0);
       state_machine.set_state<ending_state>(ending_state::params{ .is_victory = true });
     }

@@ -215,38 +215,3 @@ TEST(Minefield, IsDeminied)
   field.reset();
   EXPECT_FALSE(field.is_deminied());
 }
-
-TEST(Minefield, FlagBombs)
-{
-  const mswpr::unit_tests::mocked_generator mocked_generator({ { 0, 0 }, { 3, 1 } });
-
-  const mswpr::game_difficulty difficulty{ .field_width = 5,
-                                           .field_height = 5,
-                                           .mines_count = mocked_generator.get_mines_cnt() };
-  mswpr::minefield field(difficulty);
-  field.generate(mocked_generator);
-
-  EXPECT_FALSE((field[0, 0].is_flagged()));
-  EXPECT_FALSE((field[3, 1].is_flagged()));
-  field.flag_bombs();
-  EXPECT_TRUE((field[0, 0].is_flagged()));
-  EXPECT_TRUE((field[3, 1].is_flagged()));
-}
-
-TEST(Minefield, FlagBombs_DoNotTouchAlreadyFlagged)
-{
-  const mswpr::unit_tests::mocked_generator mocked_generator({ { 0, 0 }, { 3, 1 } });
-
-  const mswpr::game_difficulty difficulty{ .field_width = 5,
-                                           .field_height = 5,
-                                           .mines_count = mocked_generator.get_mines_cnt() };
-  mswpr::minefield field(difficulty);
-  field.generate(mocked_generator);
-
-  field.toggle_flag(0, 0);
-  EXPECT_TRUE((field[0, 0].is_flagged()));
-  EXPECT_FALSE((field[3, 1].is_flagged()));
-  field.flag_bombs();
-  EXPECT_TRUE((field[0, 0].is_flagged()));
-  EXPECT_TRUE((field[3, 1].is_flagged()));
-}

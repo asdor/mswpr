@@ -1,20 +1,20 @@
 #include "core/game_view_data.hpp"
 
-mswpr::game_view_data::game_view_data() : d_is_ending(false)
+mswpr::game_view_data::game_view_data() : d_cells_view_mode(mswpr::cells_view_mode::AS_PLAYING)
 {
 }
 
 void mswpr::game_view_data::reset()
 {
-  d_is_ending = false;
+  d_cells_view_mode = mswpr::cells_view_mode::AS_PLAYING;
 }
 
-void mswpr::game_view_data::set_ending(bool is_ending)
+void mswpr::game_view_data::set_cells_view_mode(cells_view_mode cells_view_mode)
 {
-  d_is_ending = is_ending;
+  d_cells_view_mode = cells_view_mode;
 }
 
-bool mswpr::game_view_data::is_ending() const
+mswpr::cells_view_mode mswpr::game_view_data::get_cells_view_mode() const
 {
-  return d_is_ending;
+  return d_cells_view_mode;
 }
