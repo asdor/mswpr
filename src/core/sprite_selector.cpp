@@ -25,14 +25,15 @@ mswpr::sprite_type mswpr::get_sprite_for_bomb(mswpr::cell_state state, mswpr::ce
 
 mswpr::sprite_type mswpr::get_sprite_for_number(mswpr::cell_state state,
                                                 mswpr::cell_value value,
-                                                mswpr::cells_view_mode /*cells_view_mode*/)
+                                                mswpr::cells_view_mode cells_view_mode)
 {
   switch (state)
   {
   case mswpr::cell_state::CLOSED:
     return mswpr::sprite_type::EMPTY_CLOSED;
   case mswpr::cell_state::FLAGGED:
-    return mswpr::sprite_type::FLAG;
+    return cells_view_mode == mswpr::cells_view_mode::AS_PLAYING ? mswpr::sprite_type::FLAG
+                                                                 : mswpr::sprite_type::BOMB_FAILED;
   case mswpr::cell_state::OPENED:
     return mswpr::to_sprite<mswpr::sprite_type, mswpr::sprite_type::EMPTY_OPENED>(value);
   default:
