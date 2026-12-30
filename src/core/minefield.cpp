@@ -165,16 +165,4 @@ namespace mswpr
       }
     }
   }
-
-  void minefield::reveal_bombs()
-  {
-    for (auto& cell : d_grid)
-    {
-      if (cell.is_bomb() && !cell.is_flagged() && !cell.is_detonated())
-      {
-        cell.tmp_set_not_flagged_bomb();
-      }
-    }
-  }
-
 }  // namespace mswpr

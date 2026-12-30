@@ -80,11 +80,6 @@ namespace mswpr
     return d_state;
   }
 
-  void bomb::tmp_set_not_flagged_bomb()
-  {
-    d_state = cell_state::NOT_FLAGGED_BOMB;
-  }
-
   open_cell_result cell::open()
   {
     return std::visit([](auto& x) { return x.open(); }, d_cell);
@@ -103,14 +98,6 @@ namespace mswpr
   cell_state cell::get_state() const
   {
     return std::visit([](const auto& x) { return x.get_state(); }, d_cell);
-  }
-
-  void cell::tmp_set_not_flagged_bomb()
-  {
-    if (auto* bomb_cell = std::get_if<mswpr::bomb>(&d_cell))
-    {
-      bomb_cell->tmp_set_not_flagged_bomb();
-    }
   }
 
   bool cell::is_empty() const
@@ -141,10 +128,5 @@ namespace mswpr
   bool cell::is_detonated() const
   {
     return is_bomb() && is_opened();
-  }
-
-  bool cell::is_not_flagged_bomb() const
-  {
-    return get_state() == cell_state::NOT_FLAGGED_BOMB;
   }
 }  // namespace mswpr

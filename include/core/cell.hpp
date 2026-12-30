@@ -26,9 +26,7 @@ namespace mswpr
   {
     CLOSED,
     OPENED,
-    FLAGGED,
-    DETONATED,
-    NOT_FLAGGED_BOMB
+    FLAGGED
   };
 
   enum class open_cell_result
@@ -69,9 +67,6 @@ namespace mswpr
     cell_value get_value() const;
     cell_state get_state() const;
 
-    // This temporary method should gone once flagging bombs at the end of ther game will be moved to renderer
-    void tmp_set_not_flagged_bomb();
-
   private:
     cell_state d_state;
   };
@@ -92,7 +87,6 @@ namespace mswpr
 
     cell_value get_value() const;
     cell_state get_state() const;
-    void tmp_set_not_flagged_bomb();
 
     bool is_empty() const;
     bool is_bomb() const;
@@ -101,7 +95,6 @@ namespace mswpr
     bool is_opened() const;
     bool is_flagged() const;
     bool is_detonated() const;
-    bool is_not_flagged_bomb() const;
 
   private:
     std::variant<number, bomb> d_cell;

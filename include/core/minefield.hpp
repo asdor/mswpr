@@ -42,7 +42,6 @@ namespace mswpr
     void toggle_flag(size_t x, size_t y);
 
     void flag_bombs();
-    void reveal_bombs();
 
   private:
     void open_cell(size_t i_x, size_t i_y);
