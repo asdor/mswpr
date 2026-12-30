@@ -12,24 +12,24 @@ mswpr::minefield_renderer::minefield_renderer(mswpr::texture_manager& texture_ma
 {
 }
 
-mswpr::sprite_type mswpr::minefield_renderer::get_sprite_for_bomb(mswpr::cell_state state)
+mswpr::sprite_type mswpr::minefield_renderer::get_sprite_for_bomb(mswpr::cell_state state, bool is_ending)
 {
   switch (state)
   {
   case mswpr::cell_state::CLOSED:
-    return mswpr::sprite_type::EMPTY_CLOSED;
+    return is_ending ? mswpr::sprite_type::BOMB_FAILED : mswpr::sprite_type::EMPTY_CLOSED;
   case mswpr::cell_state::FLAGGED:
     return mswpr::sprite_type::FLAG;
   case mswpr::cell_state::OPENED:
     return mswpr::sprite_type::BOMB_RED;
-  case mswpr::cell_state::NOT_FLAGGED_BOMB:
-    return mswpr::sprite_type::BOMB_FAILED;
   default:
     return mswpr::sprite_type::EMPTY_CLOSED;
   }
 }
 
-mswpr::sprite_type mswpr::minefield_renderer::get_sprite_for_number(mswpr::cell_state state, mswpr::cell_value value)
+mswpr::sprite_type mswpr::minefield_renderer::get_sprite_for_number(mswpr::cell_state state,
+                                                                    mswpr::cell_value value,
+                                                                    bool /*is_ending*/)
 {
   switch (state)
   {
@@ -59,10 +59,11 @@ void mswpr::minefield_renderer::draw(const mswpr::game_view_data& view_data, con
         .h = mswpr::layout::CELL_HEIGHT,
       };
 
-      auto state = field.get_cell_state(x, y);
+      const auto state = field.get_cell_state(x, y);
+      const auto is_ending = view_data.is_ending();
       const auto sprite = (field.get_cell_value(x, y) == cell_value::BOMB)
-                            ? get_sprite_for_bomb(state)
-                            : get_sprite_for_number(state, field.get_cell_value(x, y));
+                            ? get_sprite_for_bomb(state, is_ending)
+                            : get_sprite_for_number(state, field.get_cell_value(x, y), is_ending);
 
       d_texture_manager.draw(sprite, dst_rect);
     }

@@ -1,4 +1,5 @@
 #include "core/states/playing_state.hpp"
+#include "core/game_view_data.hpp"
 #include "core/states/ending_state.hpp"
 #include "core/states/state_machine.hpp"
 
@@ -31,7 +32,7 @@ namespace mswpr
 
     if (field.reveal_closed(x, y) == open_cell_result::DETONATED)
     {
-      field.reveal_bombs();
+      state_machine.get_view_data().set_ending(true);
       state_machine.set_state<ending_state>(ending_state::params{ .is_victory = false });
     }
     else if (field.is_deminied())
