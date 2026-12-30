@@ -10,7 +10,9 @@ TEST(SpriteSelector, ClosedBomb)
   EXPECT_EQ(mswpr::get_sprite_for_bomb(mswpr::cell_state::CLOSED, mswpr::cells_view_mode::AS_PLAYING),
             mswpr::sprite_type::EMPTY_CLOSED);
   EXPECT_EQ(mswpr::get_sprite_for_bomb(mswpr::cell_state::CLOSED, mswpr::cells_view_mode::AS_DEFEAT),
-            mswpr::sprite_type::BOMB_FAILED);
+            mswpr::sprite_type::BOMB);
+  EXPECT_EQ(mswpr::get_sprite_for_bomb(mswpr::cell_state::CLOSED, mswpr::cells_view_mode::AS_VICTORY),
+            mswpr::sprite_type::FLAG);
 }
 
 TEST(SpriteSelector, FlaggedBombStaysFlaggedOnEnding)
