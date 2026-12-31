@@ -109,3 +109,34 @@ TEST(MinefieldRevealCells, OneComponentByDiagonal)
 
   check_not_bombs_are_opened(field);
 }
+
+TEST(MinefieldRevealCells, UnflagEmptyThenRevealThenWinIsDetected)
+{
+  // * * 1 .
+  // 2 2 1 .
+  // . . 1 1
+  // . . 1 *
+  const mswpr::unit_tests::mocked_generator mocked_generator({
+    { 0, 0 },
+    { 1, 0 },
+    { 3, 3 },
+  });
+
+  const mswpr::game_difficulty difficulty{
+    .field_width = 4,
+    .field_height = 4,
+    .mines_count = mocked_generator.get_mines_cnt(),
+  };
+  mswpr::minefield field(difficulty);
+  field.generate(mocked_generator);
+
+  field.reveal_closed(3, 0);
+  field.toggle_flag(0, 3);
+  field.reveal_closed(1, 2);
+  EXPECT_FALSE(field.is_deminied());
+  field.toggle_flag(0, 3);
+  field.reveal_closed(0, 3);
+
+  check_not_bombs_are_opened(field);
+  EXPECT_TRUE(field.is_deminied());
+}
