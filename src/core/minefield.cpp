@@ -93,15 +93,6 @@ namespace mswpr
     cell.toggle_flag();
   }
 
-  void minefield::detonate_bomb(size_t x, size_t y)
-  {
-    auto& cell = d_grid[x, y];
-    if (!cell.is_bomb())
-      return;
-
-    cell.open();
-  }
-
   open_cell_result minefield::reveal_closed(size_t base_x, size_t base_y)
   {
     if (const auto result = open_cell(base_x, base_y); result != open_cell_result::OPENED)

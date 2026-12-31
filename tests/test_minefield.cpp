@@ -126,7 +126,7 @@ TEST(Minefield, IsDetonated)
 
   field.generate(mocked_generator);
 
-  field.detonate_bomb(0, 0);
+  field.reveal_closed(0, 0);
   const auto cell = field[0, 0];
 
   ASSERT_FALSE(cell.is_closed());

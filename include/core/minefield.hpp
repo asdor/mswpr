@@ -9,7 +9,6 @@
 
 namespace mswpr
 {
-
   class minefield
   {
   public:
@@ -36,9 +35,7 @@ namespace mswpr
     cell_state get_cell_state(size_t x, size_t y) const;
     cell_value get_cell_value(size_t x, size_t y) const;
 
-    void detonate_bomb(size_t x, size_t y);
     open_cell_result reveal_closed(size_t x, size_t y);
-
     void toggle_flag(size_t x, size_t y);
 
   private:
@@ -50,7 +47,6 @@ namespace mswpr
     size_t d_unopened_cnt;
     cell_grid d_grid;
   };
-
 }  // namespace mswpr
 
 #endif  // MSWPR_MINEFIELD_HPP
