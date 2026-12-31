@@ -77,11 +77,14 @@ namespace mswpr
     return !cell.is_bomb() ? enum_to<int>(cell.get_value()) : -1;
   }
 
-  void minefield::open_cell(size_t i_x, size_t i_y)
+  open_cell_result minefield::open_cell(size_t i_x, size_t i_y)
   {
     auto& cell = d_grid[i_x, i_y];
-    cell.open();
-    --d_unopened_cnt;
+    const auto result = cell.open();
+    if (result == open_cell_result::OPENED)
+      --d_unopened_cnt;
+
+    return result;
   }
 
   void minefield::toggle_flag(size_t x, size_t y)
@@ -101,50 +104,25 @@ namespace mswpr
 
   open_cell_result minefield::reveal_closed(size_t base_x, size_t base_y)
   {
-    auto& base_cell = d_grid[base_x, base_y];
-    if (!base_cell.is_closed())
-    {
-      return open_cell_result::OPENED;
-    }
+    if (const auto result = open_cell(base_x, base_y); result != open_cell_result::OPENED)
+      return result;
 
-    if (base_cell.is_bomb())
-    {
-      detonate_bomb(base_x, base_y);
-      return open_cell_result::DETONATED;
-    }
-
-    if (!base_cell.is_bomb() && !base_cell.is_empty())
-    {
-      open_cell(base_x, base_y);
+    if (!d_grid[base_x, base_y].is_empty())
       return open_cell_result::OPENED;
-    }
 
     std::queue<cell_coord> cells;
     cells.emplace(base_x, base_y);
-    std::vector<bool> visited(d_width * d_height, false);
 
     while (!cells.empty())
     {
-      auto cell = cells.front();
+      const auto cell = cells.front();
       cells.pop();
-      if (visited[cell.y * d_width + cell.x])
-        continue;
-
-      open_cell(cell.x, cell.y);
-      visited[cell.y * d_width + cell.x] = true;
 
       for (const auto [x, y] : fetch_adjacent_cells(cell, d_width, d_height))
       {
-        auto& elem = d_grid[x, y];
-        if (!visited[y * d_width + x] && (elem.is_empty()) && !elem.is_flagged())
-        {
+        const auto& elem = d_grid[x, y];
+        if (open_cell(x, y) == open_cell_result::OPENED && elem.is_empty())
           cells.emplace(x, y);
-        }
-        else if (elem.is_closed() && !elem.is_flagged() && !elem.is_bomb())
-        {
-          open_cell(x, y);
-          visited[y * d_width + x] = true;
-        }
       }
     }
 

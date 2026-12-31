@@ -42,7 +42,7 @@ namespace mswpr
     void toggle_flag(size_t x, size_t y);
 
   private:
-    void open_cell(size_t i_x, size_t i_y);
+    open_cell_result open_cell(size_t i_x, size_t i_y);
 
     size_t d_width;
     size_t d_height;
