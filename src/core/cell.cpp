@@ -1,5 +1,6 @@
 #include "core/cell.hpp"
 
+#include <utility>
 #include <variant>
 
 namespace
