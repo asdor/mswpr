@@ -28,4 +28,8 @@ if (EMSCRIPTEN)
     PUBLIC
         -fexceptions
   )
+  target_link_options(${PROJECT_NAME}-core
+    PUBLIC
+        -fexceptions
+  )
 endif()

@@ -95,7 +95,6 @@ elseif(CMAKE_SYSTEM_NAME STREQUAL "Emscripten")
     set(MSWPR_EMCC_HTML_FILE "${CMAKE_SOURCE_DIR}/assets/do_not_ship/html/mswpr_template.html")
     target_link_options(${PROJECT_NAME}
         PRIVATE
-            -fexceptions
             "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/assets/ship/winxpskin.bmp@assets/winxpskin.bmp"
             "SHELL:--shell-file ${MSWPR_EMCC_HTML_FILE}"
     )
