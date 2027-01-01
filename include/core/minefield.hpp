@@ -31,7 +31,6 @@ namespace mswpr
 
     bool is_deminied() const;
 
-    int get_value(size_t x, size_t y) const;
     cell_state get_cell_state(size_t x, size_t y) const;
     size_t get_cell_value(size_t x, size_t y) const;
 

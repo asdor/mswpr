@@ -124,7 +124,7 @@ TEST_F(state_machine_transition_test, FromPlaying_OnLeftFieldClick_OnEmpty)
   const size_t x = 1;
   const size_t y = 1;
   change_state<mswpr::playing_state>();
-  ASSERT_EQ(field.get_value(x, y), 1);
+  ASSERT_EQ(field.get_cell_value(x, y), 1);
 
   st_machine.on_left_field_click(RELEASED, x, y);
   ASSERT_TRUE(st_machine.is_in_state<mswpr::playing_state>());
@@ -136,7 +136,7 @@ TEST_F(state_machine_transition_test, FromPlaying_OnLeftFieldClick_Demined)
   const size_t y = 4;
   change_state<mswpr::playing_state>();
   EXPECT_TRUE(timer.is_running());
-  ASSERT_EQ(field.get_value(x, y), 0);
+  ASSERT_EQ(field.get_cell_value(x, y), 0);
   EXPECT_EQ(counter.get_value(), 1);
 
   st_machine.on_left_field_click(RELEASED, x, y);

@@ -17,7 +17,7 @@ TEST(Minefield, MainConstructor)
     {
       const auto& cell = field[x, y];
       ASSERT_TRUE(cell.is_closed());
-      ASSERT_EQ(field.get_value(x, y), 0);
+      ASSERT_EQ(field.get_cell_value(x, y), 0);
     }
   }
 }
@@ -46,16 +46,16 @@ TEST(Minefield, ConstructorWithMines_BombWasPlaced)
   field.generate(mocked_generator);
 
   ASSERT_FALSE((field[0, 0].is_bomb()));
-  ASSERT_EQ(field.get_value(0, 0), 1);
+  ASSERT_EQ(field.get_cell_value(0, 0), 1);
 
   ASSERT_FALSE((field[0, 1].is_bomb()));
-  ASSERT_EQ(field.get_value(0, 1), 1);
+  ASSERT_EQ(field.get_cell_value(0, 1), 1);
 
   ASSERT_FALSE((field[1, 0].is_bomb()));
-  ASSERT_EQ(field.get_value(1, 0), 1);
+  ASSERT_EQ(field.get_cell_value(1, 0), 1);
 
   ASSERT_TRUE((field[1, 1].is_bomb()));
-  ASSERT_EQ(field.get_value(1, 1), -1);
+  ASSERT_EQ(field.get_cell_value(1, 1), -1);
 }
 
 TEST(Minefield, ConstructorWithMines_AllFieldsAreClosed)
@@ -172,7 +172,7 @@ TEST(Minefield, MinesCountAroundCell)
   {
     for (size_t y = 0; y < height; ++y)
     {
-      ASSERT_EQ(field.get_value(x, y), get_bombs_count(field, width, height, x, y));
+      ASSERT_EQ(field.get_cell_value(x, y), get_bombs_count(field, width, height, x, y));
     }
   }
 }

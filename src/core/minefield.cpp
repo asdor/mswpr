@@ -71,12 +71,6 @@ namespace mswpr
     return d_unopened_cnt == d_bombs_cnt;
   }
 
-  int minefield::get_value(size_t x, size_t y) const
-  {
-    const auto cell = d_grid[x, y];
-    return !cell.is_bomb() ? static_cast<int>(cell.get_value()) : -1;
-  }
-
   open_cell_result minefield::open_cell(size_t i_x, size_t i_y)
   {
     auto& cell = d_grid[i_x, i_y];
