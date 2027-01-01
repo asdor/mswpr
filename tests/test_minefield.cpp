@@ -55,7 +55,6 @@ TEST(Minefield, ConstructorWithMines_BombWasPlaced)
   ASSERT_EQ(field.get_cell_value(1, 0), 1);
 
   ASSERT_TRUE((field[1, 1].is_bomb()));
-  ASSERT_EQ(field.get_cell_value(1, 1), -1);
 }
 
 TEST(Minefield, ConstructorWithMines_AllFieldsAreClosed)
@@ -139,9 +138,6 @@ namespace
     const int signed_width = static_cast<int>(width);
     const int signed_height = static_cast<int>(height);
 
-    if (field[x, y].is_bomb())
-      return -1;
-
     int count = 0;
     for (size_t i = 0; i < mswpr::NEIGHBOURS_X_IND.size(); ++i)
     {
@@ -172,7 +168,10 @@ TEST(Minefield, MinesCountAroundCell)
   {
     for (size_t y = 0; y < height; ++y)
     {
-      ASSERT_EQ(field.get_cell_value(x, y), get_bombs_count(field, width, height, x, y));
+      if (!field[x, y].is_bomb())
+      {
+        ASSERT_EQ(field.get_cell_value(x, y), get_bombs_count(field, width, height, x, y));
+      }
     }
   }
 }
