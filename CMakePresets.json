@@ -234,6 +234,9 @@
             "name": "msvc_release",
             "displayName": "MSVC release test",
             "configurePreset": "msvc_release",
+            "execution": {
+                "jobs": 4
+            },
             "output": {
                 "outputOnFailure": true
             }
@@ -242,6 +245,9 @@
             "name": "msvc_debug",
             "displayName": "MSVC debug test",
             "configurePreset": "msvc_debug",
+            "execution": {
+                "jobs": 4
+            },
             "output": {
                 "outputOnFailure": true
             }
@@ -250,6 +256,9 @@
             "name": "gcc_release",
             "displayName": "GCC release test",
             "configurePreset": "gcc_release",
+            "execution": {
+                "jobs": 4
+            },
             "output": {
                 "outputOnFailure": true
             }
@@ -258,6 +267,9 @@
             "name": "gcc_debug",
             "displayName": "GCC debug test",
             "configurePreset": "gcc_debug",
+            "execution": {
+                "jobs": 4
+            },
             "output": {
                 "outputOnFailure": true
             }
@@ -266,6 +278,9 @@
             "name": "clang_release",
             "displayName": "Clang release test",
             "configurePreset": "clang_release",
+            "execution": {
+                "jobs": 4
+            },
             "output": {
                 "outputOnFailure": true
             }
@@ -274,6 +289,9 @@
             "name": "clang_debug",
             "displayName": "Clang debug test",
             "configurePreset": "clang_debug",
+            "execution": {
+                "jobs": 4
+            },
             "output": {
                 "outputOnFailure": true
             }
@@ -282,6 +300,9 @@
             "name": "emcc_debug",
             "displayName": "emcc debug test",
             "configurePreset": "emcc_debug",
+            "execution": {
+                "jobs": 4
+            },
             "output": {
                 "outputOnFailure": true
             }
@@ -290,6 +311,9 @@
             "name": "emcc_release",
             "displayName": "emcc release test",
             "configurePreset": "emcc_release",
+            "execution": {
+                "jobs": 4
+            },
             "output": {
                 "outputOnFailure": true
             }
