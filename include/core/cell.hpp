@@ -18,8 +18,7 @@ namespace mswpr
     FIVE,
     SIX,
     SEVEN,
-    EIGHT,
-    BOMB
+    EIGHT
   };
 
   enum class cell_state
@@ -64,7 +63,6 @@ namespace mswpr
     open_cell_result open();
     void toggle_flag();
 
-    cell_value get_value() const;
     cell_state get_state() const;
 
   private:

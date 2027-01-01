@@ -11,22 +11,20 @@ void mswpr::debug::display_grid_to_stream(std::ostream& io_os,
   {
     for (size_t x = 0; x < i_width; ++x)
     {
-      auto cell = i_grid[x, y].get_value();
-      char cell_name = ' ';
-      if (cell == mswpr::cell_value::EMPTY)
+      char cell_char = ' ';
+      const auto& cell = i_grid[x, y];
+      if (cell.is_bomb())
       {
-        cell_name = ' ';
-      }
-      else if (cell == mswpr::cell_value::BOMB)
-      {
-        cell_name = '*';
+        cell_char = '*';
       }
       else
       {
-        cell_name = static_cast<char>('0' + (enum_to<std::size_t>(cell)));
+        const auto cell_value = cell.get_value();
+        cell_char =
+          cell_value == mswpr::cell_value::EMPTY ? ' ' : static_cast<char>('0' + (enum_to<std::size_t>(cell_value)));
       }
 
-      io_os << cell_name;
+      io_os << cell_char;
     }
     io_os << '\n';
   }

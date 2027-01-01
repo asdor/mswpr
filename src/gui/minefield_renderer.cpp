@@ -30,7 +30,7 @@ void mswpr::minefield_renderer::draw(const mswpr::game_view_data& view_data, con
 
       const auto state = field.get_cell_state(x, y);
       const auto cells_view_mode = view_data.get_cells_view_mode();
-      const auto sprite = (field.get_cell_value(x, y) == cell_value::BOMB)
+      const auto sprite = field[x, y].is_bomb()
                             ? get_sprite_for_bomb(state, cells_view_mode)
                             : get_sprite_for_number(state, field.get_cell_value(x, y), cells_view_mode);
 

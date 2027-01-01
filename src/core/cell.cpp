@@ -70,11 +70,6 @@ namespace mswpr
     d_state = ::toggle_flag(d_state);
   }
 
-  cell_value bomb::get_value() const
-  {
-    return cell_value::BOMB;
-  }
-
   cell_state bomb::get_state() const
   {
     return d_state;
@@ -92,7 +87,7 @@ namespace mswpr
 
   cell_value cell::get_value() const
   {
-    return std::visit([](const auto& x) { return x.get_value(); }, d_cell);
+    return std::get<number>(d_cell).get_value();
   }
 
   cell_state cell::get_state() const
