@@ -84,7 +84,6 @@ TEST(Minefield, IsClosed)
   ASSERT_TRUE(cell.is_closed());
   ASSERT_FALSE(cell.is_opened());
   ASSERT_FALSE(cell.is_flagged());
-  ASSERT_FALSE(cell.is_detonated());
 }
 
 // TEST(Minefield, IsOpened)
@@ -113,7 +112,6 @@ TEST(Minefield, IsFlagged)
   ASSERT_FALSE(cell.is_closed());
   ASSERT_FALSE(cell.is_opened());
   ASSERT_TRUE(cell.is_flagged());
-  ASSERT_FALSE(cell.is_detonated());
 }
 
 TEST(Minefield, IsDetonated)
@@ -126,13 +124,12 @@ TEST(Minefield, IsDetonated)
 
   field.generate(mocked_generator);
 
-  field.reveal_closed(0, 0);
+  EXPECT_EQ(field.reveal_closed(0, 0), mswpr::open_cell_result::DETONATED);
   const auto cell = field[0, 0];
 
   ASSERT_FALSE(cell.is_closed());
   ASSERT_TRUE(cell.is_opened());
   ASSERT_FALSE(cell.is_flagged());
-  ASSERT_TRUE(cell.is_detonated());
 }
 
 namespace
@@ -209,7 +206,7 @@ TEST(Minefield, IsDeminied)
   const size_t y = 2;
 
   EXPECT_FALSE(field.is_deminied());
-  field.reveal_closed(x, y);
+  EXPECT_EQ(field.reveal_closed(x, y), mswpr::open_cell_result::OPENED);
   EXPECT_TRUE(field.is_deminied());
 
   field.reset();

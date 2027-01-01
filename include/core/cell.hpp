@@ -92,7 +92,6 @@ namespace mswpr
     bool is_closed() const;
     bool is_opened() const;
     bool is_flagged() const;
-    bool is_detonated() const;
 
   private:
     std::variant<number, bomb> d_cell;

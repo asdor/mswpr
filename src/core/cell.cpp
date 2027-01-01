@@ -119,9 +119,4 @@ namespace mswpr
   {
     return get_state() == cell_state::FLAGGED;
   }
-
-  bool cell::is_detonated() const
-  {
-    return is_bomb() && is_opened();
-  }
 }  // namespace mswpr
