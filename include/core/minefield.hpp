@@ -33,7 +33,7 @@ namespace mswpr
 
     int get_value(size_t x, size_t y) const;
     cell_state get_cell_state(size_t x, size_t y) const;
-    cell_value get_cell_value(size_t x, size_t y) const;
+    size_t get_cell_value(size_t x, size_t y) const;
 
     open_cell_result reveal_closed(size_t x, size_t y);
     void toggle_flag(size_t x, size_t y);

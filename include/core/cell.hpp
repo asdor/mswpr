@@ -3,24 +3,12 @@
 
 #include <compare>
 #include <cstddef>
+#include <stdexcept>
 #include <type_traits>
 #include <variant>
 
 namespace mswpr
 {
-  enum class cell_value : std::size_t
-  {
-    EMPTY = 0,
-    ONE,
-    TWO,
-    THREE,
-    FOUR,
-    FIVE,
-    SIX,
-    SEVEN,
-    EIGHT
-  };
-
   enum class cell_state
   {
     CLOSED,
@@ -38,18 +26,20 @@ namespace mswpr
   class number
   {
   public:
-    constexpr number(cell_value value) : d_value(value), d_state(cell_state::CLOSED)
+    constexpr number(std::size_t value) : d_value(value), d_state(cell_state::CLOSED)
     {
+      if (value > 8)
+        throw std::invalid_argument("Invalid cell value");
     }
 
     open_cell_result open();
     void toggle_flag();
 
-    cell_value get_value() const;
+    std::size_t get_value() const;
     cell_state get_state() const;
 
   private:
-    cell_value d_value;
+    std::size_t d_value;
     cell_state d_state;
   };
 
@@ -76,14 +66,14 @@ namespace mswpr
     {
     }
 
-    constexpr cell(cell_value value) : d_cell(std::in_place_type<number>, value)
+    constexpr cell(std::size_t value) : d_cell(std::in_place_type<number>, value)
     {
     }
 
     open_cell_result open();
     void toggle_flag();
 
-    cell_value get_value() const;
+    std::size_t get_value() const;
     cell_state get_state() const;
 
     bool is_empty() const;

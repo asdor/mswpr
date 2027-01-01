@@ -6,7 +6,7 @@
 
 namespace
 {
-  constexpr mswpr::cell EMPTY_CELL{ mswpr::cell_value::EMPTY };
+  constexpr mswpr::cell EMPTY_CELL{ 0 };
 }
 
 namespace mswpr
@@ -68,7 +68,7 @@ namespace mswpr
           return cells[i_cell.y * width + i_cell.x].is_bomb();
         };
         const size_t cnt = std::ranges::count_if(neighbours, is_bomb);
-        cell = mswpr::cell(to_enum<cell_value>(cnt));
+        cell = mswpr::cell(cnt);
       }
     }
   }

@@ -20,8 +20,7 @@ void mswpr::debug::display_grid_to_stream(std::ostream& io_os,
       else
       {
         const auto cell_value = cell.get_value();
-        cell_char =
-          cell_value == mswpr::cell_value::EMPTY ? ' ' : static_cast<char>('0' + (enum_to<std::size_t>(cell_value)));
+        cell_char = cell_value == 0 ? ' ' : static_cast<char>('0' + (cell_value));
       }
 
       io_os << cell_char;

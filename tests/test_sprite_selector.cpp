@@ -29,7 +29,7 @@ TEST(SpriteSelector, DetonatedBombIsRedOnEnding)
 
 TEST(SpriteSelector, FlaggedNumber)
 {
-  const auto value = mswpr::cell_value::EMPTY;
+  const std::size_t value = 0;
   EXPECT_EQ(mswpr::get_sprite_for_number(mswpr::cell_state::FLAGGED, value, mswpr::cells_view_mode::AS_PLAYING),
             mswpr::sprite_type::FLAG);
   EXPECT_EQ(mswpr::get_sprite_for_number(mswpr::cell_state::FLAGGED, value, mswpr::cells_view_mode::AS_DEFEAT),

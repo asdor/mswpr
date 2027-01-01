@@ -24,7 +24,7 @@ mswpr::sprite_type mswpr::get_sprite_for_bomb(mswpr::cell_state state, mswpr::ce
 }
 
 mswpr::sprite_type mswpr::get_sprite_for_number(mswpr::cell_state state,
-                                                mswpr::cell_value value,
+                                                std::size_t value,
                                                 mswpr::cells_view_mode cells_view_mode)
 {
   switch (state)

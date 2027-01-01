@@ -40,7 +40,7 @@ namespace mswpr
     d_state = ::toggle_flag(d_state);
   }
 
-  cell_value number::get_value() const
+  std::size_t number::get_value() const
   {
     return d_value;
   }
@@ -85,7 +85,7 @@ namespace mswpr
     return std::visit([](auto& x) { x.toggle_flag(); }, d_cell);
   }
 
-  cell_value cell::get_value() const
+  std::size_t cell::get_value() const
   {
     return std::get<number>(d_cell).get_value();
   }
@@ -97,7 +97,7 @@ namespace mswpr
 
   bool cell::is_empty() const
   {
-    return get_value() == cell_value::EMPTY;
+    return get_value() == 0;
   }
 
   bool cell::is_bomb() const
