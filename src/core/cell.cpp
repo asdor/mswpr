@@ -107,7 +107,7 @@ namespace mswpr
 
   bool cell::is_bomb() const
   {
-    return get_value() == cell_value::BOMB;
+    return std::holds_alternative<bomb>(d_cell);
   }
 
   bool cell::is_closed() const
