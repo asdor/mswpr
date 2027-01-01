@@ -26,7 +26,7 @@ namespace
       }
     }
   }
-}
+}  // namespace
 
 TEST(MinefieldRevealCells, RevealCells)
 {

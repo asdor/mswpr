@@ -64,7 +64,7 @@ TEST(Cell, IsBomb)
 
 TEST(Cell, IsClosed)
 {
-  mswpr::cell cell;
+  const mswpr::cell cell;
   EXPECT_TRUE(cell.is_closed());
 }
 
@@ -149,5 +149,6 @@ TEST(Cell, BombOnOpen_WasFlagged)
 
 TEST(Cell, A)
 {
-  EXPECT_THAT([&]() { mswpr::number cell(10); }, ::testing::ThrowsMessage<std::invalid_argument>("Invalid cell value"));
+  EXPECT_THAT([&]() { const mswpr::number cell(10); },
+              ::testing::ThrowsMessage<std::invalid_argument>("Invalid cell value"));
 }

@@ -17,7 +17,7 @@ namespace
       return current_state;
     }
   }
-}
+}  // namespace
 
 namespace mswpr
 {
@@ -83,7 +83,7 @@ namespace mswpr
 
   void cell::toggle_flag()
   {
-    return std::visit([](auto& x) { x.toggle_flag(); }, d_cell);
+    std::visit([](auto& x) { x.toggle_flag(); }, d_cell);
   }
 
   std::size_t cell::get_value() const
